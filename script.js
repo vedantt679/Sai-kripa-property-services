@@ -106,10 +106,7 @@ const PRODUCTS = [
     price: 5999,
     icon: 'fa-earth-asia',
     description: 'Property care, verification and sale assistance for NRIs who cannot be in Bhopal in person.'
-  }
-];
-
-// Cart: { productId: quantity }
+  }, { id: 'pg-hostel-marketing', name: 'PG & Hostel Marketing', category: 'seller', price: 0, icon: 'fa-bullhorn', description: 'Digital marketing for PGs and hostels in Bhopal: listings, photos, social media and enquiry support to fill beds faster. Free consultation; final quote confirmed on WhatsApp.' } ]; // Cart: { productId: quantity }
 let cart = {};
 let activeFilter = 'all';
 let searchTerm = '';
