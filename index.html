@@ -3,98 +3,139 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sai Kripa Property Services | Verify Before You Buy!</title>
-<meta name="description" content="Property Verification & Marketing Services in Madhya Pradesh">
+<title>Sai Krapa Property Services | Verify Before You Buy!</title>
+<meta name="description" content="Property Verification &amp; Marketing Services in Madhya Pradesh">
 <link rel="stylesheet" href="style.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Sai Kripa Property Services","telephone":"+919575957549"}</script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Sai Krapa Property Services","telephone":"+919575957549"}</script>
 </head>
 <body>
-<header class="header"><div class="logo">Sai Kripa Property Services</div><nav><a href="#buyers">Buyers</a><a href="#sellers">Sellers</a><a href="#contact">Contact</a></nav></header>
-<button id="cartBtn" class="cart-btn">
-    <i class="fas fa-shopping-cart"></i>
+<header class="header">
+    <div class="logo">Sai Krapa Property Services</div>
+    <nav>
+        <a href="#buyers">Buyers</a>
+        <a href="#sellers">Sellers</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<button id="cartBtn" class="cart-btn" type="button">
+    <i class="fas fa-shopping-cart" aria-hidden="true"></i>
     Cart <span id="cart"></span>
 </button>
-  
+
 <section class="hero">
-<h1>Buy or Sell Property with Complete Confidence</h1>
-<p>Verify Before You Buy!</p>
-<a class="btn" target="_blank" href="https://wa.me/919575957549">Get Free Consultation</a>
+    <h1>Buy or Sell Property with Complete Confidence</h1>
+    <p>Verify Before You Buy!</p>
+    <a class="btn" target="_blank" rel="noopener" href="https://wa.me/919575957549">Get Free Consultation</a>
 </section>
 
 <section class="stats">
-<div><span class="counter" data-target="8">0</span>+ Years Experience</div>
-<div><span class="counter" data-target="835">0</span> Happy Clients</div>
-<div><span class="counter" data-target="795">0</span> Properties Marketed</div>
+    <div><span class="counter" data-target="8">0</span>+ Years Experience</div>
+    <div><span class="counter" data-target="835">0</span> Happy Clients</div>
+    <div><span class="counter" data-target="795">0</span> Properties Marketed</div>
 </section>
 
-<section id="buyers"><h2>Buyer Services</h2><div id="buyer-services" class="grid"></div></section>
-<section id="sellers"><h2>Seller Services</h2><div id="seller-services" class="grid"></div></section>
+<section id="buyers">
+    <h2>Buyer Services</h2>
+    <div id="buyer-services" class="grid"></div>
+</section>
 
-<div id="cartSidebar" class="cart"> 
-    <div id="cartSidebar" class="cart">
+<section id="sellers">
+    <h2>Seller Services</h2>
+    <div id="seller-services" class="grid"></div>
+</section>
 
+<aside id="cartSidebar" class="cart" aria-label="Shopping cart">
     <div class="cart-header">
         <h3>Cart (<span id="cartCount">0</span>)</h3>
-
-        <button id="closeCart">
-            ✕
-        </button>
+        <button id="closeCart" type="button" aria-label="Close cart">✕</button>
     </div>
 
     <div id="cartItems"></div>
 
-    <!-- checkout form -->
+    <form id="checkoutForm">
+        <label for="cname">Customer Name</label>
+        <input placeholder="Customer Name" id="cname" required>
 
-    </div>
-<h3>Cart (<span id="cartCount">0</span>)</h3>
-<div id="cartItems"></div>
-<form id="checkoutForm">
-<input placeholder="Customer Name" id="cname" required>
-<input placeholder="Phone Number" id="cphone" required>
-<input placeholder="Property Location" id="plocation">
-<textarea placeholder="Requirements" id="req"></textarea>
-<button type="button" onclick="checkoutWhatsApp()">click here to Checkout</button>
-</form>
-</div>
+        <label for="cphone">Phone Number</label>
+        <input placeholder="Phone Number" id="cphone" required>
+
+        <label for="plocation">Property Location</label>
+        <input placeholder="Property Location" id="plocation">
+
+        <label for="req">Requirements</label>
+        <textarea placeholder="Requirements" id="req"></textarea>
+
+        <button type="button" onclick="checkoutWhatsApp()">Click here to Checkout</button>
+    </form>
+</aside>
 
 <section>
-<h2>Testimonials</h2>
-<div class="grid">
-<div>★★★★★ Rajesh Kumar Singh - Good platform for buyers and sellers.</div>
-<div>★★★★★ Rohan Rajput - Helpful and friendly staff.</div>
-<div>★★★★☆ Neetesh Sonwani - Found the best prices here.</div>
-</div>
+    <h2>Testimonials</h2>
+    <div class="grid">
+        <div>★★★★★ Rajesh Kumar Singh - Good platform for buyers and sellers.</div>
+        <div>★★★★★ Rohan Rajput - Helpful and friendly staff.</div>
+        <div>★★★★☆ Neetesh Sonwani - Found the best prices here.</div>
+    </div>
 </section>
 
 <section>
-<h2>Lead Form</h2>
-<form id="leadForm">
-<input name="name" placeholder="Full Name" required>
-<input name="mobile" placeholder="Mobile Number">
-<input name="whatsapp" placeholder="WhatsApp Number">
-<input name="email" placeholder="Email">
-<input name="city" placeholder="City">
-<input name="country" placeholder="Country">
-<input name="role" placeholder="Buyer or Seller">
-<input name="ptype" placeholder="Property Type">
-<input name="location" placeholder="Property Location">
-<input name="budget" placeholder="Budget">
-<input name="price" placeholder="Expected Selling Price">
-<input name="service" placeholder="Service Required">
-<textarea name="message" placeholder="Message"></textarea>
-<button>Submit Lead</button>
-</form>
+    <h2>Lead Form</h2>
+    <form id="leadForm">
+        <label for="lead-name">Full Name</label>
+        <input id="lead-name" name="name" placeholder="Full Name" required>
+
+        <label for="lead-mobile">Mobile Number</label>
+        <input id="lead-mobile" name="mobile" placeholder="Mobile Number">
+
+        <label for="lead-whatsapp">WhatsApp Number</label>
+        <input id="lead-whatsapp" name="whatsapp" placeholder="WhatsApp Number">
+
+        <label for="lead-email">Email</label>
+        <input id="lead-email" name="email" type="email" placeholder="Email">
+
+        <label for="lead-city">City</label>
+        <input id="lead-city" name="city" placeholder="City">
+
+        <label for="lead-country">Country</label>
+        <input id="lead-country" name="country" placeholder="Country">
+
+        <label for="lead-role">Buyer or Seller</label>
+        <input id="lead-role" name="role" placeholder="Buyer or Seller">
+
+        <label for="lead-ptype">Property Type</label>
+        <input id="lead-ptype" name="ptype" placeholder="Property Type">
+
+        <label for="lead-location">Property Location</label>
+        <input id="lead-location" name="location" placeholder="Property Location">
+
+        <label for="lead-budget">Budget</label>
+        <input id="lead-budget" name="budget" placeholder="Budget">
+
+        <label for="lead-price">Expected Selling Price</label>
+        <input id="lead-price" name="price" placeholder="Expected Selling Price">
+
+        <label for="lead-service">Service Required</label>
+        <input id="lead-service" name="service" placeholder="Service Required">
+
+        <label for="lead-message">Message</label>
+        <textarea id="lead-message" name="message" placeholder="Message"></textarea>
+
+        <button type="submit">Submit Lead</button>
+    </form>
 </section>
 
 <section id="contact">
-<h2>Contact</h2>
-<p>+91 9575957549 | vedantt679@gmail.com</p>
-<p>B135, JK Town, Kolar Road, Bhopal, MP 462026</p>
-<iframe src="https://maps.google.com/maps?q=Bhopal&t=&z=13&ie=UTF8&iwloc=&output=embed"></iframe>
+    <h2>Contact</h2>
+    <p>+91 9575957549 | vedantt679@gmail.com</p>
+    <p>B135, JK Town, Kolar Road, Bhopal, MP 462042</p>
+    <iframe title="Map of Sai Krapa Property Services in Bhopal" src="https://maps.google.com/maps?q=Bhopal&amp;t=&amp;z=13&amp;ie=UTF8&amp;iwloc=&amp;output=embed"></iframe>
 </section>
 
 <a class="floating-wa" href="https://wa.me/919575957549">WhatsApp</a>
 <script src="script.js"></script>
-</body></html>
+</body>
+</html>
