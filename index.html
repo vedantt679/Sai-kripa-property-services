@@ -4,138 +4,188 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sai Krapa Property Services | Verify Before You Buy!</title>
-<meta name="description" content="Property Verification &amp; Marketing Services in Madhya Pradesh">
+<meta name="description" content="Sai Krapa Property Services — property verification and marketing services in Bhopal, Madhya Pradesh. Verify before you buy.">
 <link rel="stylesheet" href="style.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&amp;display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Sai Krapa Property Services","telephone":"+919575957549"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Sai Krapa Property Services","telephone":"+919575957549","email":"vedantt679@gmail.com","address":{"@type":"PostalAddress","streetAddress":"B-135, JK Town, Kolar Road","addressLocality":"Bhopal","addressRegion":"Madhya Pradesh","postalCode":"462042","addressCountry":"IN"}}</script>
 </head>
 <body>
 <header class="header">
-    <div class="logo">Sai Krapa Property Services</div>
-    <nav>
-        <a href="#buyers">Buyers</a>
-        <a href="#sellers">Sellers</a>
-        <a href="#contact">Contact</a>
+  <div class="container header-inner">
+    <a class="logo" href="#home" aria-label="Sai Krapa Property Services — home">
+      <span class="logo-mark"><i class="fas fa-house-chimney" aria-hidden="true"></i></span>
+      <span class="logo-text">Sai Krapa<small>Property Services</small></span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#home">Home</a>
+      <a href="#buyers">Buyers</a>
+      <a href="#sellers">Sellers</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#lead">Enquire</a>
+      <a href="#contact">Contact</a>
     </nav>
+    <button id="cartBtn" class="cart-btn" type="button" aria-label="Open cart">
+      <i class="fas fa-shopping-cart" aria-hidden="true"></i>
+      <span class="cart-btn-label">Cart</span>
+      <span id="cart" class="cart-badge">0</span>
+    </button>
+  </div>
 </header>
 
-<button id="cartBtn" class="cart-btn" type="button">
-    <i class="fas fa-shopping-cart" aria-hidden="true"></i>
-    Cart <span id="cart"></span>
-</button>
-
-<section class="hero">
-    <h1>Buy or Sell Property with Complete Confidence</h1>
-    <p>Verify Before You Buy!</p>
-    <a class="btn" target="_blank" rel="noopener" href="https://wa.me/919575957549">Get Free Consultation</a>
-</section>
-
-<section class="stats">
-    <div><span class="counter" data-target="8">0</span>+ Years Experience</div>
-    <div><span class="counter" data-target="835">0</span> Happy Clients</div>
-    <div><span class="counter" data-target="795">0</span> Properties Marketed</div>
-</section>
-
-<section id="buyers">
-    <h2>Buyer Services</h2>
-    <div id="buyer-services" class="grid"></div>
-</section>
-
-<section id="sellers">
-    <h2>Seller Services</h2>
-    <div id="seller-services" class="grid"></div>
-</section>
-
-<aside id="cartSidebar" class="cart" aria-label="Shopping cart">
-    <div class="cart-header">
-        <h3>Cart (<span id="cartCount">0</span>)</h3>
-        <button id="closeCart" type="button" aria-label="Close cart">✕</button>
+<main id="home">
+  <section class="hero">
+    <div class="container hero-inner">
+      <p class="hero-eyebrow"><i class="fas fa-shield-halved" aria-hidden="true"></i> Verify Before You Buy!</p>
+      <h1>Buy or Sell Property with <span>Complete Confidence</span></h1>
+      <p class="hero-sub">Property verification and marketing services in Bhopal and across Madhya Pradesh — so every decision you make is informed, legal and stress-free.</p>
+      <div class="hero-cta">
+        <a class="btn btn-whatsapp" target="_blank" rel="noopener" href="https://wa.me/919575957549"><i class="fab fa-whatsapp" aria-hidden="true"></i> Chat on WhatsApp</a>
+        <a class="btn btn-call" href="tel:+919575957549"><i class="fas fa-phone" aria-hidden="true"></i> Call 9575957549</a>
+      </div>
+      <p class="hero-note">Get a free consultation — no obligation.</p>
     </div>
+  </section>
 
-    <div id="cartItems"></div>
+  <section class="stats" aria-label="Our track record">
+    <div class="container stats-grid">
+      <div class="stat"><span class="stat-number"><span class="counter" data-target="8">0</span>+</span><span class="stat-label">Years Experience</span></div>
+      <div class="stat"><span class="stat-number"><span class="counter" data-target="835">0</span></span><span class="stat-label">Happy Clients</span></div>
+      <div class="stat"><span class="stat-number"><span class="counter" data-target="795">0</span></span><span class="stat-label">Properties Marketed</span></div>
+    </div>
+  </section>
 
-    <form id="checkoutForm">
-        <label for="cname">Customer Name</label>
-        <input placeholder="Customer Name" id="cname" required>
+  <section id="buyers" class="section">
+    <div class="container">
+      <p class="section-eyebrow">For Buyers</p>
+      <h2 class="section-title">Buyer Services</h2>
+      <p class="section-sub">Add the verification services you need to your cart and check out on WhatsApp.</p>
+      <div id="buyer-services" class="grid"></div>
+    </div>
+  </section>
 
-        <label for="cphone">Phone Number</label>
-        <input placeholder="Phone Number" id="cphone" required>
+  <section id="sellers" class="section section-alt">
+    <div class="container">
+      <p class="section-eyebrow">For Sellers</p>
+      <h2 class="section-title">Seller Services</h2>
+      <p class="section-sub">Professional marketing that presents your property at its best and brings you serious buyers.</p>
+      <div id="seller-services" class="grid"></div>
+    </div>
+  </section>
 
-        <label for="plocation">Property Location</label>
-        <input placeholder="Property Location" id="plocation">
+  <section id="testimonials" class="section">
+    <div class="container">
+      <p class="section-eyebrow">Client Stories</p>
+      <h2 class="section-title">Testimonials</h2>
+      <div class="grid testimonials-grid">
+        <figure class="card testimonial">
+          <div class="stars" aria-label="Rated 5 out of 5">★★★★★</div>
+          <blockquote>Good platform for buyers and sellers.</blockquote>
+          <figcaption>Rajesh Kumar Singh</figcaption>
+        </figure>
+        <figure class="card testimonial">
+          <div class="stars" aria-label="Rated 5 out of 5">★★★★★</div>
+          <blockquote>Helpful and friendly staff.</blockquote>
+          <figcaption>Rohan Rajput</figcaption>
+        </figure>
+        <figure class="card testimonial">
+          <div class="stars" aria-label="Rated 4 out of 5">★★★★☆</div>
+          <blockquote>Found the best prices here.</blockquote>
+          <figcaption>Neetesh Sonwani</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
 
-        <label for="req">Requirements</label>
-        <textarea placeholder="Requirements" id="req"></textarea>
+  <section id="lead" class="section section-alt">
+    <div class="container">
+      <p class="section-eyebrow">Get Started</p>
+      <h2 class="section-title">Tell Us What You Need</h2>
+      <p class="section-sub">Share a few details and we will get back to you. Submitting opens WhatsApp with your enquiry ready to send.</p>
+      <form id="leadForm" class="lead-form">
+        <div class="form-grid">
+          <div class="field"><label for="lead-name">Full Name *</label><input id="lead-name" name="name" placeholder="Full Name" required></div>
+          <div class="field"><label for="lead-mobile">Mobile Number</label><input id="lead-mobile" name="mobile" type="tel" placeholder="Mobile Number"></div>
+          <div class="field"><label for="lead-whatsapp">WhatsApp Number</label><input id="lead-whatsapp" name="whatsapp" type="tel" placeholder="WhatsApp Number"></div>
+          <div class="field"><label for="lead-email">Email</label><input id="lead-email" name="email" type="email" placeholder="Email"></div>
+          <div class="field"><label for="lead-city">City</label><input id="lead-city" name="city" placeholder="City"></div>
+          <div class="field"><label for="lead-country">Country</label><input id="lead-country" name="country" placeholder="Country"></div>
+          <div class="field"><label for="lead-role">Buyer or Seller</label><input id="lead-role" name="role" placeholder="Buyer or Seller"></div>
+          <div class="field"><label for="lead-ptype">Property Type</label><input id="lead-ptype" name="ptype" placeholder="Property Type"></div>
+          <div class="field"><label for="lead-location">Property Location</label><input id="lead-location" name="location" placeholder="Property Location"></div>
+          <div class="field"><label for="lead-budget">Budget</label><input id="lead-budget" name="budget" placeholder="Budget"></div>
+          <div class="field"><label for="lead-price">Expected Selling Price</label><input id="lead-price" name="price" placeholder="Expected Selling Price"></div>
+          <div class="field"><label for="lead-service">Service Required</label><input id="lead-service" name="service" placeholder="Service Required"></div>
+          <div class="field field-wide"><label for="lead-message">Message</label><textarea id="lead-message" name="message" rows="4" placeholder="Message"></textarea></div>
+        </div>
+        <button class="btn btn-primary" type="submit"><i class="fab fa-whatsapp" aria-hidden="true"></i> Submit Lead</button>
+      </form>
+    </div>
+  </section>
 
-        <button type="button" onclick="checkoutWhatsApp()">Click here to Checkout</button>
-    </form>
+  <section id="contact" class="section">
+    <div class="container">
+      <p class="section-eyebrow">Visit or Call</p>
+      <h2 class="section-title">Contact Us</h2>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <p><i class="fas fa-phone" aria-hidden="true"></i> <a href="tel:+919575957549">+91 9575957549</a></p>
+          <p><i class="fab fa-whatsapp" aria-hidden="true"></i> <a target="_blank" rel="noopener" href="https://wa.me/919575957549">WhatsApp us</a></p>
+          <p><i class="fas fa-envelope" aria-hidden="true"></i> <a href="mailto:vedantt679@gmail.com">vedantt679@gmail.com</a></p>
+          <p><i class="fas fa-location-dot" aria-hidden="true"></i> B-135, JK Town, Kolar Road, Bhopal, Madhya Pradesh 462042</p>
+        </div>
+        <div class="map-wrap">
+          <iframe title="Map of Sai Krapa Property Services, B-135 JK Town, Kolar Road, Bhopal 462042" src="https://maps.google.com/maps?q=B-135%20JK%20Town%20Kolar%20Road%20Bhopal%20462042&amp;t=&amp;z=14&amp;ie=UTF8&amp;iwloc=&amp;output=embed" loading="lazy"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-grid">
+    <div>
+      <p class="footer-brand">Sai Krapa Property Services</p>
+      <p>Verify Before You Buy! Property verification and marketing services you can trust.</p>
+    </div>
+    <div>
+      <p class="footer-heading">Quick Links</p>
+      <p><a href="#buyers">Buyer Services</a></p>
+      <p><a href="#sellers">Seller Services</a></p>
+      <p><a href="#lead">Enquire</a></p>
+      <p><a href="#contact">Contact</a></p>
+    </div>
+    <div>
+      <p class="footer-heading">Contact</p>
+      <p>B-135, JK Town, Kolar Road,<br>Bhopal, Madhya Pradesh 462042</p>
+      <p><a href="tel:+919575957549">+91 9575957549</a></p>
+      <p><a href="mailto:vedantt679@gmail.com">vedantt679@gmail.com</a></p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">© <span id="year">2026</span> Sai Krapa Property Services. All rights reserved.</div>
+  </div>
+</footer>
+
+<div id="cartOverlay" class="cart-overlay" hidden></div>
+<aside id="cartSidebar" class="cart" aria-label="Shopping cart" aria-hidden="true">
+  <div class="cart-header">
+    <h3><i class="fas fa-shopping-cart" aria-hidden="true"></i> Cart (<span id="cartCount">0</span>)</h3>
+    <button id="closeCart" type="button" aria-label="Close cart">✕</button>
+  </div>
+  <div id="cartItems" class="cart-items"></div>
+  <form id="checkoutForm" class="checkout-form">
+    <div class="field"><label for="cname">Customer Name</label><input placeholder="Customer Name" id="cname" required></div>
+    <div class="field"><label for="cphone">Phone Number</label><input placeholder="Phone Number" id="cphone" type="tel" required></div>
+    <div class="field"><label for="plocation">Property Location</label><input placeholder="Property Location" id="plocation"></div>
+    <div class="field"><label for="req">Requirements</label><textarea placeholder="Requirements" id="req" rows="3"></textarea></div>
+    <button class="btn btn-whatsapp btn-block" type="button" onclick="checkoutWhatsApp()"><i class="fab fa-whatsapp" aria-hidden="true"></i> Checkout on WhatsApp</button>
+  </form>
 </aside>
 
-<section>
-    <h2>Testimonials</h2>
-    <div class="grid">
-        <div>★★★★★ Rajesh Kumar Singh - Good platform for buyers and sellers.</div>
-        <div>★★★★★ Rohan Rajput - Helpful and friendly staff.</div>
-        <div>★★★★☆ Neetesh Sonwani - Found the best prices here.</div>
-    </div>
-</section>
-
-<section>
-    <h2>Lead Form</h2>
-    <form id="leadForm">
-        <label for="lead-name">Full Name</label>
-        <input id="lead-name" name="name" placeholder="Full Name" required>
-
-        <label for="lead-mobile">Mobile Number</label>
-        <input id="lead-mobile" name="mobile" placeholder="Mobile Number">
-
-        <label for="lead-whatsapp">WhatsApp Number</label>
-        <input id="lead-whatsapp" name="whatsapp" placeholder="WhatsApp Number">
-
-        <label for="lead-email">Email</label>
-        <input id="lead-email" name="email" type="email" placeholder="Email">
-
-        <label for="lead-city">City</label>
-        <input id="lead-city" name="city" placeholder="City">
-
-        <label for="lead-country">Country</label>
-        <input id="lead-country" name="country" placeholder="Country">
-
-        <label for="lead-role">Buyer or Seller</label>
-        <input id="lead-role" name="role" placeholder="Buyer or Seller">
-
-        <label for="lead-ptype">Property Type</label>
-        <input id="lead-ptype" name="ptype" placeholder="Property Type">
-
-        <label for="lead-location">Property Location</label>
-        <input id="lead-location" name="location" placeholder="Property Location">
-
-        <label for="lead-budget">Budget</label>
-        <input id="lead-budget" name="budget" placeholder="Budget">
-
-        <label for="lead-price">Expected Selling Price</label>
-        <input id="lead-price" name="price" placeholder="Expected Selling Price">
-
-        <label for="lead-service">Service Required</label>
-        <input id="lead-service" name="service" placeholder="Service Required">
-
-        <label for="lead-message">Message</label>
-        <textarea id="lead-message" name="message" placeholder="Message"></textarea>
-
-        <button type="submit">Submit Lead</button>
-    </form>
-</section>
-
-<section id="contact">
-    <h2>Contact</h2>
-    <p>+91 9575957549 | vedantt679@gmail.com</p>
-    <p>B135, JK Town, Kolar Road, Bhopal, MP 462042</p>
-    <iframe title="Map of Sai Krapa Property Services in Bhopal" src="https://maps.google.com/maps?q=Bhopal&amp;t=&amp;z=13&amp;ie=UTF8&amp;iwloc=&amp;output=embed"></iframe>
-</section>
-
-<a class="floating-wa" href="https://wa.me/919575957549">WhatsApp</a>
+<a class="floating-wa" target="_blank" rel="noopener" href="https://wa.me/919575957549" aria-label="Chat with Sai Krapa Property Services on WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></a>
 <script src="script.js"></script>
 </body>
 </html>
