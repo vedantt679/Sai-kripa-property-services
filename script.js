@@ -7,7 +7,7 @@ const WHATSAPP_NUMBER = '919575957549';
 const CATEGORY_LABELS = {
   buyer: 'Buyer Services',
   seller: 'Seller Services',
-  verification: 'Verification'
+  verification: 'Verification', pg: 'PG & Hostel Marketing', digital: 'Digital Marketing'
 };
 
 const PRODUCTS = [
@@ -106,7 +106,7 @@ const PRODUCTS = [
     price: 5999,
     icon: 'fa-earth-asia',
     description: 'Property care, verification and sale assistance for NRIs who cannot be in Bhopal in person.'
-  }, { id: 'pg-hostel-marketing', name: 'PG & Hostel Marketing', category: 'seller', price: 0, icon: 'fa-bullhorn', description: 'Digital marketing for PGs and hostels in Bhopal: listings, photos, social media and enquiry support to fill beds faster. Free consultation; final quote confirmed on WhatsApp.' } ]; // Cart: { productId: quantity }
+  }, { id: 'pg-hostel-marketing', name: 'PG & Hostel Marketing', category: 'seller', price: 0, icon: 'fa-bullhorn', description: 'Digital marketing for PGs and hostels in Bhopal: listings, photos, social media and enquiry support to fill beds faster. Free consultation; final quote confirmed on WhatsApp.' }, { id: 'pg-starter', name: 'PG & Hostel Marketing — Starter (Monthly)', category: 'pg', price: 4999, icon: 'fa-bed', description: '₹4,999/month. Google Business Profile setup and management, 8 Instagram posts and WhatsApp enquiry setup for your PG or hostel.' }, { id: 'pg-growth', name: 'PG & Hostel Marketing — Growth (Monthly)', category: 'pg', price: 9999, icon: 'fa-chart-line', description: '₹9,999/month. Everything in Starter, plus Google Ads management, 12 Instagram posts, 4 reels and a monthly report. Ad spend is extra.' }, { id: 'pg-premium', name: 'PG & Hostel Marketing — Premium (Monthly)', category: 'pg', price: 14999, icon: 'fa-crown', description: '₹14,999/month. Everything in Growth, plus an admission-season campaign and a lead follow-up system. Ad spend is extra.' }, { id: 'digital-starter', name: 'Digital Marketing — Starter (Monthly)', category: 'digital', price: 9999, icon: 'fa-bullhorn', description: '₹9,999/month for local businesses: social media management with 12 posts and Google Business Profile management.' }, { id: 'digital-growth', name: 'Digital Marketing — Growth (Monthly)', category: 'digital', price: 19999, icon: 'fa-rocket', description: '₹19,999/month. Everything in Starter, plus SEO and Google/Meta Ads management. Ad spend is extra.' }, { id: 'digital-premium', name: 'Digital Marketing — Premium (Monthly)', category: 'digital', price: 29999, icon: 'fa-gem', description: '₹29,999/month. Full marketing funnel, landing page and weekly reporting for local businesses. Ad spend is extra.' } ]; // Cart: { productId: quantity }
 let cart = {};
 let activeFilter = 'all';
 let searchTerm = '';
