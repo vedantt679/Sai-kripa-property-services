@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sai Krapa Admin Dashboard</title><link rel="icon" href="logo.jpg">
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}body{margin:0;background:#f4f8f5;color:#1c2b21}
+header{background:#fff;border-bottom:3px solid #16a34a;padding:12px 20px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5}
+header img{width:44px;height:44px;border-radius:50%}header h1{font-size:20px;margin:0;color:#15803d}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding:14px 20px}
+nav button{background:#fff;border:1px solid #16a34a;color:#15803d;padding:8px 14px;border-radius:20px;cursor:pointer;font-weight:bold}
+nav button.on{background:#16a34a;color:#fff}
+main{padding:0 20px 40px;max-width:1200px;margin:auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:10px 0 20px}
+.card{background:#fff;border-radius:14px;padding:18px;box-shadow:0 2px 8px #0001}.card b{font-size:28px;color:#15803d;display:block}
+section{display:none;background:#fff;border-radius:14px;padding:20px;box-shadow:0 2px 8px #0001}section.on{display:block}
+table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border-bottom:1px solid #e5e7eb;padding:9px;text-align:left;font-size:14px}
+input,select,textarea{padding:9px;border:1px solid #cbd5e1;border-radius:8px;margin:4px 4px 4px 0}
+.btn{background:#16a34a;color:#fff;border:0;padding:9px 16px;border-radius:8px;cursor:pointer;font-weight:bold}
+.del{background:#dc2626}.edit{background:#f59e0b}
+#login{max-width:380px;margin:80px auto;background:#fff;padding:30px;border-radius:16px;text-align:center;box-shadow:0 4px 20px #0002}
+#login img{width:80px;border-radius:50%}#app{display:none}.note{color:#64748b;font-size:13px}
+</style></head><body>
+<div id="login"><img src="logo.jpg"><h2>Sai Krapa Admin</h2>
+<p class="note" id="loginNote"></p>
+<input id="user" placeholder="Username (admin)" style="width:100%"><br>
+<input id="pass" type="password" placeholder="Password" style="width:100%"><br><br>
+<button class="btn" onclick="doLogin()" style="width:100%">Login</button></div>
+
+<div id="app">
+<header><img src="logo.jpg"><h1>Sai Krapa Enterprise — Admin Dashboard</h1>
+<span style="margin-left:auto" id="who"></span><button class="btn del" onclick="logout()">Logout</button></header>
+<nav id="nav"></nav>
+<main>
+<div class="cards">
+<div class="card">Total Sales<b id="stSales">₹0</b></div>
+<div class="card">Enquiries<b id="stEnq">0</b></div>
+<div class="card">Orders<b id="stOrd">0</b></div>
+<div class="card">Customers<b id="stCust">0</b></div>
+</div>
+
+<section id="s-dashboard" class="on"><h2>Dashboard</h2>
+<p>Chatbot enquiries aur orders Google Sheet mein save hote hain.</p>
+<p><a class="btn" style="text-decoration:none" target="_blank" href="https://docs.google.com/spreadsheets/d/1QspBKnUDYvLIlLZyK6yt6fGuJYodVrgI0nvsUfIaIJo/edit">Google Sheet Kholo — Enquiries & Orders</a></p>
+<h3>Monthly Sales Report</h3><canvas id="chart" width="900" height="300" style="max-width:100%"></canvas>
+<p class="note">Chart neeche Orders section mein add kiye gaye orders se banta hai.</p></section>
+
+<section id="s-enquiries"><h2>Enquiries</h2>
+<input id="eName" placeholder="Name"><input id="eBiz" placeholder="Business"><input id="eCity" placeholder="City">
+<input id="ePhone" placeholder="Phone"><input id="eGoal" placeholder="Goal / Message">
+<select id="eSrc"><option>Chatbot</option><option>WhatsApp</option><option>Instagram</option><option>Call</option><option>Website Form</option></select>
+<button class="btn" onclick="addRow('enquiries',['eName','eBiz','eCity','ePhone','eGoal','eSrc'])">Add Enquiry</button>
+<div id="t-enquiries"></div></section>
+
+<section id="s-orders"><h2>Orders / Sales</h2>
+<input id="oName" placeholder="Customer"><input id="oPhone" placeholder="Phone">
+<input id="oProd" placeholder="Product / Package"><input id="oAmt" type="number" placeholder="Amount ₹">
+<input id="oMonth" type="month"><button class="btn" onclick="addRow('orders',['oName','oPhone','oProd','oAmt','oMonth'])">Add Order</button>
+<div id="t-orders"></div></section>
+
+<section id="s-services"><h2>Services — Add / Edit / Delete</h2>
+<input id="svName" placeholder="Service name"><input id="svPrice" placeholder="Price"><input id="svDesc" placeholder="Description">
+<button class="btn" onclick="addRow('services',['svName','svPrice','svDesc'])">Add Service</button>
+<div id="t-services"></div></section>
+
+<section id="s-customers"><h2>Customers Database</h2>
+<input id="cName" placeholder="Name"><input id="cBiz" placeholder="Business"><input id="cPhone" placeholder="Phone">
+<input id="cCity" placeholder="City"><input id="cPlan" placeholder="Plan / Package">
+<button class="btn" onclick="addRow('customers',['cName','cBiz','cPhone','cCity','cPlan'])">Add Customer</button>
+<div id="t-customers"></div></section>
+
+<section id="s-blogs"><h2>Blogs</h2>
+<input id="bTitle" placeholder="Blog title" style="width:60%"><br>
+<textarea id="bBody" placeholder="Blog content" rows="4" style="width:90%"></textarea><br>
+<button class="btn" onclick="addRow('blogs',['bTitle','bBody'])">Save Blog</button>
+<div id="t-blogs"></div></section>
+
+<section id="s-seo"><h2>SEO Settings</h2>
+<label>Site Title</label><br><input id="seoTitle" style="width:90%"><br>
+<label>Meta Description</label><br><textarea id="seoDesc" rows="3" style="width:90%"></textarea><br>
+<label>Keywords</label><br><input id="seoKeys" style="width:90%"><br>
+<button class="btn" onclick="saveSEO()">Save SEO Settings</button>
+<p class="note">Note: Live website par SEO change karne ke liye ye settings website code mein lagani hongi — Timtim ko bolo, woh update kar dega.</p></section>
+
+<section id="s-staff"><h2>Staff Management & Accounts</h2>
+<input id="stName" placeholder="Staff name"><input id="stRole" placeholder="Role">
+<select id="stType"><option>Employee</option><option>Admin</option></select>
+<input id="stPhone" placeholder="Phone">
+<button class="btn" onclick="addRow('staff',['stName','stRole','stType','stPhone'])">Add Staff</button>
+<div id="t-staff"></div>
+<p class="note">Asli secure employee login ke liye Firebase setup pending hai. Abhi ye sirf staff record hai.</p></section>
+
+<section id="s-reports"><h2>Monthly Sales & Business Report</h2><div id="report"></div></section>
+
+<section id="s-campaigns"><h2>Promotional Campaigns</h2>
+<input id="cpName" placeholder="Campaign name"><input id="cpChan" placeholder="Channel (Instagram/Google/WhatsApp)">
+<input id="cpBudget" type="number" placeholder="Budget ₹"><input id="cpResult" placeholder="Result / Leads">
+<button class="btn" onclick="addRow('campaigns',['cpName','cpChan','cpBudget','cpResult'])">Add Campaign</button>
+<div id="t-campaigns"></div></section>
+
+<section id="s-whatsapp"><h2>WhatsApp Enquiry Tracking</h2>
+<input id="wName" placeholder="Name"><input id="wPhone" placeholder="Phone">
+<input id="wMsg" placeholder="Enquiry message">
+<select id="wStatus"><option>New</option><option>Replied</option><option>Converted</option><option>Closed</option></select>
+<button class="btn" onclick="addRow('whatsapp',['wName','wPhone','wMsg','wStatus'])">Add WhatsApp Enquiry</button>
+<div id="t-whatsapp"></div></section>
+
+<section id="s-tracking"><h2>Google Analytics & Meta Pixel</h2>
+<label>Google Analytics Measurement ID (G-XXXX)</label><br><input id="gaId" placeholder="G-XXXXXXXXXX" style="width:300px"><br>
+<label>Meta Pixel ID</label><br><input id="pxId" placeholder="Pixel ID" style="width:300px"><br>
+<button class="btn" onclick="saveTracking()">Save IDs</button>
+<p class="note">IDs save karne ke baad Timtim ko bolo — woh inhe website ke har page par laga dega, tabhi tracking chalegi.</p></section>
+</main></div>
+
+<script>
+const seed={services:[["SEO","₹9,999/month se","Google par rank badhao"],["Google Ads","Custom","Search ads se leads"],["Meta Ads","Custom","Facebook/Instagram ads"],["Social Media Marketing","Custom","Posts, reels, engagement"],["WordPress / Website","Custom","Business website"],["Content & Email Marketing","Custom","Content aur email campaigns"]],
+enquiries:[],orders:[],customers:[],blogs:[],staff:[["Vedant Tamrakar","Owner","Admin",""]],campaigns:[],whatsapp:[]};
+let DB=JSON.parse(localStorage.getItem('skAdmin')||'null')||seed;
+function save(){localStorage.setItem('skAdmin',JSON.stringify(DB));render()}
+const tabs=[['dashboard','Dashboard'],['enquiries','Enquiries'],['orders','Orders / Sales'],['services','Services'],['customers','Customers'],['blogs','Blogs'],['seo','SEO'],['staff','Staff'],['reports','Reports'],['campaigns','Campaigns'],['whatsapp','WhatsApp Tracking'],['tracking','Analytics & Pixel']];
+document.getElementById('nav').innerHTML=tabs.map(t=>`<button onclick="show('${t[0]}',this)">${t[1]}</button>`).join('');
+function show(id,btn){document.querySelectorAll('section').forEach(s=>s.classList.remove('on'));
+document.getElementById('s-'+id).classList.add('on');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));if(btn)btn.classList.add('on');render()}
+function table(key){const rows=DB[key]||[];if(!rows.length)return '<p class="note">Abhi koi record nahi hai.</p>';
+return '<table>'+rows.map((r,i)=>'<tr>'+r.map(c=>`<td>${c||''}</td>`).join('')+
+`<td><button class="btn edit" onclick="editRow('${key}',${i})">Edit</button> <button class="btn del" onclick="delRow('${key}',${i})">Delete</button></td></tr>`).join('')+'</table>'}
+function addRow(key,ids){const vals=ids.map(id=>document.getElementById(id).value.trim());
+if(!vals[0]){alert('Pehla field bharo');return}DB[key].push(vals);ids.forEach(id=>document.getElementById(id).value='');save()}
+function delRow(key,i){if(confirm('Delete karun?')){DB[key].splice(i,1);save()}}
+function editRow(key,i){const r=DB[key][i];for(let j=0;j<r.length;j++){const v=prompt('Edit:',r[j]);if(v===null)return;r[j]=v}save()}
+function render(){['enquiries','orders','services','customers','blogs','staff','campaigns','whatsapp'].forEach(k=>{
+const el=document.getElementById('t-'+k);if(el)el.innerHTML=table(k)});
+const sales=DB.orders.reduce((s,o)=>s+(+o[3]||0),0);
+stSales.textContent='₹'+sales.toLocaleString('en-IN');stEnq.textContent=DB.enquiries.length;
+stOrd.textContent=DB.orders.length;stCust.textContent=DB.customers.length;
+const byMonth={};DB.orders.forEach(o=>{const m=o[4]||'—';byMonth[m]=(byMonth[m]||0)+(+o[3]||0)});
+report.innerHTML='<table><tr><th>Month</th><th>Sales ₹</th></tr>'+
+Object.entries(byMonth).map(([m,v])=>`<tr><td>${m}</td><td>₹${v.toLocaleString('en-IN')}</td></tr>`).join('')+'</table>'+
+`<p><b>Total Sales: ₹${sales.toLocaleString('en-IN')}</b> | Enquiries: ${DB.enquiries.length} | Customers: ${DB.customers.length} | Campaigns: ${DB.campaigns.length}</p>`;
+drawChart(byMonth)}
+function drawChart(byMonth){const c=document.getElementById('chart');if(!c)return;const x=c.getContext('2d');
+x.clearRect(0,0,900,300);const entries=Object.entries(byMonth);if(!entries.length){x.font='18px Arial';x.fillText('Orders add karo, chart yahan dikhega',20,50);return}
+const max=Math.max(...entries.map(e=>e[1]));const bw=Math.min(90,800/entries.length);
+entries.forEach(([m,v],i)=>{const h=220*v/max;x.fillStyle='#16a34a';x.fillRect(50+i*(bw+30),250-h,bw,h);
+x.fillStyle='#1c2b21';x.font='14px Arial';x.fillText(m,50+i*(bw+30),272);x.fillText('₹'+v,50+i*(bw+30),240-h)})}
+function saveSEO(){localStorage.setItem('skSEO',JSON.stringify({t:seoTitle.value,d:seoDesc.value,k:seoKeys.value}));alert('SEO settings save ho gayi')}
+function saveTracking(){localStorage.setItem('skTrack',JSON.stringify({ga:gaId.value,px:pxId.value}));alert('IDs save ho gayi. Timtim ko bolo website par lagane ke liye.')}
+function hash(s){let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h}
+const savedPass=localStorage.getItem('skPass');
+loginNote.textContent=savedPass?'Username: admin':'Pehli baar login: username "admin" rakho aur apna password set karo.';
+function doLogin(){const u=user.value.trim(),p=pass.value;
+if(u!=='admin'||!p){alert('Username admin aur password bharo');return}
+if(!savedPass){localStorage.setItem('skPass',hash(p));alert('Password set ho gaya. Yaad rakhna!')}
+else if(hash(p)!=savedPass){alert('Galat password');return}
+sessionStorage.setItem('skLogin','1');openApp()}
+function openApp(){login.style.display='none';app.style.display='block';who.textContent='Admin: Vedant';
+const seo=JSON.parse(localStorage.getItem('skSEO')||'{}');seoTitle.value=seo.t||'Sai Krapa Enterprise — Digital Marketing Agency in Bhopal';
+seoDesc.value=seo.d||'';seoKeys.value=seo.k||'';
+const tr=JSON.parse(localStorage.getItem('skTrack')||'{}');gaId.value=tr.ga||'';pxId.value=tr.px||'';render()}
+function logout(){sessionStorage.removeItem('skLogin');location.reload()}
+if(sessionStorage.getItem('skLogin'))openApp();
+</script></body></html>
