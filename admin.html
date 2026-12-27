@@ -21,7 +21,7 @@ input,select,textarea{padding:9px;border:1px solid #cbd5e1;border-radius:8px;mar
 </style></head><body>
 <div id="login"><img src="logo.jpg"><h2>Sai Krapa Admin</h2>
 <p class="note" id="loginNote"></p>
-<input id="user" placeholder="Username (admin)" style="width:100%"><br>
+<input id="user" placeholder="Admin Username" style="width:100%"><br>
 <input id="pass" type="password" placeholder="Password" style="width:100%"><br><br>
 <button class="btn" onclick="doLogin()" style="width:100%">Login</button></div>
 
@@ -145,14 +145,15 @@ x.fillStyle='#1c2b21';x.font='14px Arial';x.fillText(m,50+i*(bw+30),272);x.fillT
 function saveSEO(){localStorage.setItem('skSEO',JSON.stringify({t:seoTitle.value,d:seoDesc.value,k:seoKeys.value}));alert('SEO settings save ho gayi')}
 function saveTracking(){localStorage.setItem('skTrack',JSON.stringify({ga:gaId.value,px:pxId.value}));alert('IDs save ho gayi. Timtim ko bolo website par lagane ke liye.')}
 function hash(s){let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h}
-const savedPass=localStorage.getItem('skPass');
-loginNote.textContent=savedPass?'Username: admin':'Pehli baar login: username "admin" rakho aur apna password set karo.';
-function doLogin(){const u=user.value.trim(),p=pass.value;
-if(u!=='admin'||!p){alert('Username admin aur password bharo');return}
-if(!savedPass){localStorage.setItem('skPass',hash(p));alert('Password set ho gaya. Yaad rakhna!')}
-else if(hash(p)!=savedPass){alert('Galat password');return}
+const ADMIN_USER='Vedant510';
+const ADMIN_HASH='1f34ad84d0fb664eaee00503c135a4c4178d91060a7b116e24b361a8b81ec721';
+loginNote.textContent='Sirf authorized admin login karein.';
+async function sha256(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));
+return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function doLogin(){const u=user.value.trim(),p=pass.value;
+if(u!==ADMIN_USER||await sha256(u+':'+p)!==ADMIN_HASH){alert('Galat username ya password');return}
 sessionStorage.setItem('skLogin','1');openApp()}
-function openApp(){login.style.display='none';app.style.display='block';who.textContent='Admin: Vedant';
+function openApp(){login.style.display='none';app.style.display='block';who.textContent='Admin: Vedant510';
 const seo=JSON.parse(localStorage.getItem('skSEO')||'{}');seoTitle.value=seo.t||'Sai Krapa Enterprise — Digital Marketing Agency in Bhopal';
 seoDesc.value=seo.d||'';seoKeys.value=seo.k||'';
 const tr=JSON.parse(localStorage.getItem('skTrack')||'{}');gaId.value=tr.ga||'';pxId.value=tr.px||'';render()}
