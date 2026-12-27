@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Invoice Generator | Narmada Bhawan Girls PG</title><meta name="robots" content="noindex"><style>body{font-family:system-ui,sans-serif;margin:0;color:#16233a;background:#f7f9fd}header{background:#071426;color:#fff;padding:16px 20px}header a{color:#fff;font-weight:700;text-decoration:none}main{max-width:900px;margin:auto;padding:28px 20px 56px}.card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:22px;margin:18px 0}label{display:block;font-weight:600;margin:12px 0 5px}input,select{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;box-sizing:border-box}.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.row{grid-template-columns:1fr}}.btn{background:#16a34a;color:#fff;padding:12px 24px;border-radius:999px;font-weight:700;border:0;cursor:pointer;font:inherit;margin:16px 8px 0 0}.btn.ghost{background:#fff;color:#16233a;border:1px solid #cbd5e1}table{width:100%;border-collapse:collapse;margin:14px 0}th,td{border:1px solid #e2e8f0;padding:9px 11px;text-align:left}th{background:#f1f5f9}.r{text-align:right}#invoice{background:#fff}@media print{body{background:#fff}header,.no-print{display:none}main{padding:0}.card{border:0;margin:0;padding:0}}</style></head><body>
+<header><a href="/">Sai Krapa Enterprise</a> · Invoice Generator</header>
+<main>
+<div class="card no-print">
+<h1 style="margin-top:0">Invoice banao</h1>
+<div class="row">
+<div><label>Business</label><select id="biz"><option>Narmada Bhawan Girls PG</option><option>Sai Krapa Enterprise</option></select></div>
+<div><label>Invoice type</label><select id="type"><option>Monthly</option><option>Daily stay</option><option>Other</option></select></div>
+</div>
+<div class="row">
+<div><label>Customer name</label><input id="cname" placeholder="e.g. Priya Sharma"></div>
+<div><label>Customer phone</label><input id="cphone" placeholder="e.g. 9876543210"></div>
+</div>
+<div class="row">
+<div><label>Room / service</label><select id="room"><option value="5000">Single room</option><option value="3500">Twin sharing</option><option value="2800">Triple sharing</option><option value="0">Daily stay / Other</option></select></div>
+<div><label>Month / period</label><input id="period" placeholder="e.g. January 2027"></div>
+</div>
+<div class="row">
+<div><label>Room rent / amount (₹)</label><input id="rent" type="number" value="5000"></div>
+<div><label>Electricity + Food (₹)</label><input id="food" type="number" value="3500"></div>
+</div>
+<div class="row">
+<div><label>Other charges (₹)</label><input id="other" type="number" value="0"></div>
+<div><label>Discount (₹)</label><input id="discount" type="number" value="0"></div>
+</div>
+<div class="row">
+<div><label>Paid amount (₹)</label><input id="paid" type="number" value="0"></div>
+<div><label>Payment mode</label><select id="mode"><option>UPI</option><option>Cash</option><option>Bank transfer</option><option>Card</option></select></div>
+</div>
+<button class="btn" onclick="render()">Invoice Preview</button>
+<button class="btn ghost" onclick="render();window.print()">Download / Print PDF</button>
+<p style="color:#64748b">PDF ke liye print window me "Save as PDF" select karo.</p>
+</div>
+<div class="card" id="invoice"></div>
+</main>
+<script>
+var $=function(id){return document.getElementById(id)};
+$('room').addEventListener('change',function(){$('rent').value=this.value;render()});
+function inr(n){return '₹'+Number(n||0).toLocaleString('en-IN')}
+function words(n){var a=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'],b=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];function t(x){return x<20?a[x]:b[Math.floor(x/10)]+(x%10?' '+a[x%10]:'')}function h(x){return x>99?a[Math.floor(x/100)]+' Hundred'+(x%100?' '+t(x%100):''):t(x)}if(!n)return 'Zero';var s='';if(n>=100000){s+=h(Math.floor(n/100000))+' Lakh ';n%=100000}if(n>=1000){s+=h(Math.floor(n/1000))+' Thousand ';n%=1000}if(n)s+=h(n);return s.trim()}
+function render(){
+ var rent=+$('rent').value||0,food=+$('food').value||0,other=+$('other').value||0,disc=+$('discount').value||0,paid=+$('paid').value||0;
+ var total=rent+food+other-disc,balance=total-paid;
+ var d=new Date(),inv='NB-'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+String(d.getHours()).padStart(2,'0')+String(d.getMinutes()).padStart(2,'0');
+ var roomTxt=$('room').options[$('room').selectedIndex].text;
+ var rows='<tr><td>'+roomTxt+' ('+$('type').value+')</td><td class="r">'+inr(rent)+'</td></tr>';
+ if(food)rows+='<tr><td>Electricity + Food (tea, breakfast, lunch, dinner)</td><td class="r">'+inr(food)+'</td></tr>';
+ if(other)rows+='<tr><td>Other charges</td><td class="r">'+inr(other)+'</td></tr>';
+ if(disc)rows+='<tr><td>Discount</td><td class="r">-'+inr(disc)+'</td></tr>';
+ $('invoice').innerHTML='<h2 style="margin:0">'+$('biz').value+'</h2><p style="margin:4px 0">B135, Sai Krapa, JK Town, Front of JK Hospital Main Gate, Kolar Road, Bhopal 462042<br>Phone/WhatsApp: +91 9575957549</p><hr><p><b>Invoice No:</b> '+inv+' &nbsp; <b>Date:</b> '+d.toLocaleDateString('en-IN')+'<br><b>Billed to:</b> '+($('cname').value||'-')+($('cphone').value?' ('+$('cphone').value+')':'')+'<br><b>Period:</b> '+($('period').value||'-')+'</p><table><tr><th>Description</th><th class="r">Amount</th></tr>'+rows+'<tr><th>Total</th><th class="r">'+inr(total)+'</th></tr><tr><td>Paid ('+$('mode').value+')</td><td class="r">'+inr(paid)+'</td></tr><tr><th>Balance due</th><th class="r">'+inr(balance)+'</th></tr></table><p><b>Amount in words:</b> Rupees '+words(total)+' only</p><p style="color:#64748b">Thank you for staying with us.</p>';
+}
+render();
+</script>
+</body></html>
