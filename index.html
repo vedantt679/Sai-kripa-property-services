@@ -211,7 +211,7 @@ footer{padding-bottom:36px}
 <h2>Bhopal Local Business Marketing Kit</h2>
 <div class="price">₹99</div>
 <p>Local business ke liye practical marketing guide — Google profile, Instagram, WhatsApp enquiries aur offers ke ready-to-use ideas, simple Hinglish mein.</p>
-<a class="btn" href="https://www.sellza.co.in/saikrapa" target="_blank" rel="noopener">₹99 mein Kit kharido</a>
+<a class="btn" href="https://www.sellza.co.in/saikrapa" target="_blank" rel="noopener" onclick="return skKitOrder()">₹99 mein Kit kharido</a>
 </div>
 </div>
 </section>
@@ -231,7 +231,7 @@ footer{padding-bottom:36px}
 <section class="alt" id="audit">
 <div class="wrap">
 <h2>Free Marketing Audit</h2>
-<p class="sub">Form bharo, chat bot mein aapki audit summary ready ho jayegi — email se bhej sakte ho.</p>
+<p class="sub">Form bharo, aapki enquiry save ho jayegi aur chat bot mein audit summary dikh jayegi.</p>
 <form id="auditForm">
 <label for="name">Aapka naam</label>
 <input id="name" name="name" type="text" placeholder="e.g. Rahul Sharma" required>
@@ -246,7 +246,7 @@ footer{padding-bottom:36px}
 <label for="msg">Kya help chahiye? (optional)</label>
 <textarea id="msg" name="msg" rows="3" placeholder="e.g. Google par business nahi dikhta, Instagram se enquiry nahi aati"></textarea>
 <button class="btn" type="submit">Chat Bot mein Audit bhejo</button>
-<p class="form-note">Form submit karne par chat bot khulega, koi data yahan save nahi hota.</p>
+<p class="form-note">Form submit karne par enquiry hamari sheet mein save hogi aur chat bot khulega.</p>
 </form>
 </div>
 </section>
@@ -283,6 +283,27 @@ footer{padding-bottom:36px}
 </div>
 <script>
 var skStarted=false, skFlow=null, skStep=0, skLead={};
+var SHEET_ENDPOINT='https://script.google.com/macros/s/AKfycbxJY4v-ISBUL782dqcijaI-kdcNmerMDtpruk01cie6BkiJWa80JTWTEQXUoCvh9xyZtA/exec';
+function saveToSheet(payload){
+ try{
+  fetch(SHEET_ENDPOINT,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify(payload)}).catch(function(){});
+ }catch(e){}
+}
+function skKnownContact(){
+ var phone=(skLead.phone&&/^\d{10}$/.test(skLead.phone))?skLead.phone:'';
+ return {name:skLead.name||'',phone:phone};
+}
+function skPackageOrder(key){
+ var pkgs={starter:{product:'Starter Package',amount:'9999'},growth:{product:'Growth Package',amount:'19999'},premium:{product:'Premium Package',amount:'29999'}};
+ var pkg=pkgs[key];if(!pkg)return;
+ var c=skKnownContact();
+ saveToSheet({type:'order',product:pkg.product,amount:pkg.amount,name:c.name,phone:c.phone,source:'Website Chat Bot - Package'});
+}
+function skKitOrder(){
+ var c=skKnownContact();
+ saveToSheet({type:'order',product:'Bhopal Local Business Marketing Kit',amount:'99',name:c.name,phone:c.phone,source:'Website Chat Bot - Kit'});
+ return true;
+}
 var skSteps=[
  {key:'name',q:'Bahut badhiya! Free audit ke liye pehle aapka naam batao.'},
  {key:'business',q:'Dhanyavaad! Aapke business ka naam kya hai?'},
@@ -329,6 +350,7 @@ function skRoute(flow){
  if(flow==='audit')return skStartAudit();
  if(flow==='starter'||flow==='growth'||flow==='premium'){
   var names={starter:'Starter — ₹9,999/month',growth:'Growth — ₹19,999/month',premium:'Premium — ₹29,999/month'};
+  skPackageOrder(flow);
   skAdd(names[flow]+' package','user');
   return skBot(names[flow]+' package achha choice hai! 👍\nAd spend isse alag hota hai.\n\nPehle free audit kar lete hain taaki confirm ho jaye ye package aapke business ke liye sahi hai. Shuru karein?',['Free Audit','Packages','Talk to human']);
  }
@@ -338,12 +360,13 @@ function skStartAudit(){
  skFlow='audit';skStep=0;skLead={};
  skBot(skSteps[0].q,[]);
 }
-function skFinishAudit(){
+function skFinishAudit(source){
  skFlow=null;
+ saveToSheet({type:'enquiry',name:skLead.name||'',business:skLead.business||'',businessType:skLead.type||'',city:skLead.city||'',phone:(/^\d{10}$/.test(skLead.phone||'')?skLead.phone:''),goal:skLead.goal||'',source:source||'Website Chat Bot - Free Audit'});
  var summary='Free Audit Request — Sai Krapa Enterprise\nNaam: '+skLead.name+'\nBusiness: '+skLead.business+'\nType: '+skLead.type+'\nCity: '+skLead.city+'\nPhone: '+skLead.phone+'\nGoal: '+skLead.goal;
  var mail='mailto:saikrapaenterprise@gmail.com?subject='+encodeURIComponent('Free Marketing Audit — '+skLead.business)+'&body='+encodeURIComponent(summary);
  var esc=summary.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\n/g,'<br>');
- skBot('',skMenu,'✅ <b>Audit request ready hai!</b><br><br>'+esc+'<br><br>Neeche button dabakar ye summary email se bhej do. Hum audit karke aapko report aur clear plan bhejenge.<br><a class="sk-action" href="'+mail+'">📧 Email se Audit bhejo</a>');
+ skBot('',skMenu,'✅ <b>Enquiry save ho gayi!</b><br><br>'+esc+'<br><br>Hum audit karke aapko report aur clear plan bhejenge. Backup ke liye neeche button se ye summary email bhi kar sakte ho.<br><a class="sk-action" href="'+mail+'">📧 Email se Audit bhejo</a>');
 }
 function skAuditAnswer(text){
  var step=skSteps[skStep];
@@ -360,12 +383,18 @@ function skUser(text){
  if(skFlow==='audit')return skAuditAnswer(text);
  var t=text.toLowerCase();
  if(/audit|free/.test(t))return skStartAudit();
+ var pkgMatch=t.match(/\b(starter|growth|premium)\b/);
+ if(pkgMatch){
+  skPackageOrder(pkgMatch[1]);
+  var pkgNames={starter:'Starter — ₹9,999/month',growth:'Growth — ₹19,999/month',premium:'Premium — ₹29,999/month'};
+  return skBot(pkgNames[pkgMatch[1]]+' package mein aapki interest note kar li hai! 👍\nAd spend isse alag hota hai.\n\nPehle free audit kar lete hain taaki confirm ho jaye ye package aapke business ke liye sahi hai. Shuru karein?',['Free Audit','Packages','Talk to human']);
+ }
  if(/package|price|cost|charge|plan|starter|growth|premium/.test(t))
-  return skBot('Hamare monthly packages:\n\n🟢 Starter — ₹9,999/month\nGoogle profile, social posts, basic local SEO\n\n⭐ Growth — ₹19,999/month (Most Popular)\nStarter + Google/Meta Ads + SEO content\n\n👑 Premium — ₹29,999/month\nDono ads, full SEO, content, email, weekly report\n\nNote: Ad spend package se alag hai.\nKaunsa package pasand hai, ya pehle free audit karein?',['Free Audit','Services','Talk to human']);
+  return skBot('Hamare monthly packages:\n\n🟢 Starter — ₹9,999/month\nGoogle profile, social posts, basic local SEO\n\n⭐ Growth — ₹19,999/month (Most Popular)\nStarter + Google/Meta Ads + SEO content\n\n👑 Premium — ₹29,999/month\nDono ads, full SEO, content, email, weekly report\n\nNote: Ad spend package se alag hai.\nKaunsa package pasand hai, ya pehle free audit karein?',['Starter','Growth','Premium','Free Audit']);
  if(/service|seo|google ads|meta|instagram|facebook|social|website|wordpress|content|email marketing/.test(t))
   return skBot('Hamari services:\n🔍 SEO — Google par rank karo\n🎯 Google Ads — ready-to-buy customers\n📱 Meta Ads — Facebook/Instagram ads\n📸 Social Media — posts aur engagement\n🌐 Website Design — fast, mobile-first\n✉️ Content & Email Marketing\n\nKis service mein interest hai? Free audit mein hum batayenge aapke liye kya sahi hai.',['Free Audit','Packages','₹99 Kit']);
  if(/kit|99|ebook|guide|seekh/.test(t))
-  return skBot('',skMenu,'📘 <b>Bhopal Local Business Marketing Kit — sirf ₹99</b><br>Google profile, Instagram aur enquiries ke ready-to-use ideas, simple Hinglish mein.<br><a class="sk-action" href="https://www.sellza.co.in/saikrapa" target="_blank" rel="noopener">₹99 mein Kit kharido</a>');
+  return skBot('',skMenu,'📘 <b>Bhopal Local Business Marketing Kit — sirf ₹99</b><br>Google profile, Instagram aur enquiries ke ready-to-use ideas, simple Hinglish mein.<br><a class="sk-action" href="https://www.sellza.co.in/saikrapa" target="_blank" rel="noopener" onclick="return skKitOrder()">₹99 mein Kit kharido</a>');
  if(/faq|sawal|guarantee|result|kitna time|contract/.test(t))
   return skBot('Common sawal:\n\n❓ Result ki guarantee?\nNahi — sahi system, regular kaam aur clear reporting ki zimmedari hamari hai.\n\n❓ Ad spend kitna?\nChhote business ₹3,000–₹10,000/month se shuru karte hain, package se alag.\n\n❓ Sirf Bhopal?\nFocus Bhopal–Indore hai, kaam online hota hai.\n\nAur kuch poochna hai?',['Free Audit','Packages','Talk to human']);
  if(/human|insaan|baat|call|email|contact|phone/.test(t))
@@ -391,7 +420,7 @@ document.getElementById('auditForm').addEventListener('submit',function(e){
  };
  openChat();
  skAdd('Free Audit form bhara hai','user');
- setTimeout(skFinishAudit,400);
+ setTimeout(function(){skFinishAudit('Website Audit Form')},400);
 });
 </script>
 </body>
