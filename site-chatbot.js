@@ -85,7 +85,7 @@
   function contactReply() {
     return {
       text: 'You can email the Sai Krapa team for help.',
-      link: { href: 'mailto:saikrapaenterprise@gmail.com', label: 'saikrapaenterprise@gmail.com' }
+      link: { href: 'mailto:contact@saikrapa.in', label: 'contact@saikrapa.in' }
     };
   }
 
