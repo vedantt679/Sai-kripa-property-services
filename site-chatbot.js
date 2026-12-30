@@ -108,12 +108,12 @@
         return { text: 'Add invoice items and quantities to calculate the subtotal. The tax percentage and discount are editable. Confirm the correct tax treatment and rate for your business before issuing a bill.' };
       }
       if (/print|pdf|save/.test(text)) {
-        return { text: 'Select “Print / Save PDF” in the bill summary, then choose your printer or “Save as PDF” in the browser print dialog.' };
+        return { text: 'Use “Save invoice draft” to keep a copy in this browser on this device. For a printable copy, select “Print / Save as PDF” and choose “Save as PDF” in the browser print dialog.' };
       }
       if (/pay|payment|paid|checkout/.test(text)) {
         return { text: 'This page prepares and prints an invoice only. It does not collect payment or save invoices to an online account.' };
       }
-      return { text: 'Enter customer details and add line items with a quantity and rate. The totals update automatically; use “Print / Save PDF” when the bill is ready.' };
+      return { text: 'Enter seller and customer details, then add line items with a quantity and rate. Totals update automatically. Save drafts in this browser or use “Print / Save as PDF” when the invoice is ready.' };
     }
 
     if (contextName === 'kitchen') {

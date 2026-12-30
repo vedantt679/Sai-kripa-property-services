@@ -37,7 +37,7 @@
     .seller-name { width: 100%; border: 0; background: transparent; color: var(--green); font-size: 18px; font-weight: 800; text-align: right; }
     .seller-meta { display: grid; gap: 7px; margin-top: 8px; }
     .seller-meta input { width: 100%; border: 0; color: var(--muted); text-align: right; }
-    .doc-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 20px 0 24px; }
+    .doc-meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 20px 0 24px; }
     .parties { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-bottom: 28px; }
     .party h2, .items-heading { margin: 0 0 12px; color: var(--green); font-size: 15px; }
     .field label { display: block; margin-bottom: 6px; color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
@@ -71,6 +71,19 @@
     .summary-note { color: var(--muted); font-size: 12px; line-height: 1.55; }
     .form-status { min-height: 20px; margin: 10px 0 0; color: #a33c22; font-size: 13px; }
     .print-only { display: none; }
+    .saved-drafts { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+    .saved-drafts h3 { margin: 0 0 6px; font-size: 15px; }
+    .draft-note { margin: 0 0 10px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .draft-list { display: grid; gap: 8px; }
+    .draft-empty { color: var(--muted); font-size: 13px; }
+    .draft-entry { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 9px; border: 1px solid var(--line); border-radius: 9px; }
+    .draft-info { min-width: 0; }
+    .draft-info strong, .draft-info span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .draft-info strong { font-size: 13px; }
+    .draft-info span { color: var(--muted); font-size: 11px; }
+    .draft-actions { display: flex; flex: none; gap: 5px; }
+    .draft-actions button { padding: 6px 8px; border: 1px solid #b9cbbd; border-radius: 7px; background: #fff; color: var(--green); font-size: 12px; font-weight: 700; }
+    .draft-actions .delete-draft { border-color: #f2d0c8; color: #a33c22; }
 
     @media (max-width: 850px) {
       .layout { grid-template-columns: 1fr; }
@@ -84,7 +97,7 @@
       .seller { width: 100%; max-width: none; text-align: left; }
       .seller-name, .seller-meta input { text-align: left; }
       .parties, .notes-area { grid-template-columns: 1fr; gap: 20px; }
-      .doc-meta { gap: 10px; }
+      .doc-meta { grid-template-columns: 1fr 1fr; gap: 10px; }
       .items-actions { align-items: flex-start; flex-direction: column; }
     }
     @media print {
@@ -143,6 +156,7 @@
       <div class="doc-meta">
         <div class="field"><label for="invoiceNo">Invoice number</label><input id="invoiceNo" name="invoiceNo" maxlength="40" required></div>
         <div class="field"><label for="invoiceDate">Invoice date</label><input id="invoiceDate" name="invoiceDate" type="date" required></div>
+        <div class="field"><label for="dueDate">Due date (optional)</label><input id="dueDate" name="dueDate" type="date"></div>
       </div>
 
       <div class="parties">
@@ -204,9 +218,15 @@
       <p class="summary-note">Tax defaults to 0%. Confirm applicable tax and invoice requirements for your business before issuing a bill.</p>
       <div class="actions">
         <button class="primary-button" id="printBill" type="button">Print / Save as PDF</button>
+        <button class="plain-button" id="saveDraft" type="button">Save invoice draft</button>
         <button class="plain-button" id="resetBill" type="button">Clear invoice</button>
       </div>
       <p class="summary-note">Printing opens your browser’s print dialog. Choose “Save as PDF” to save a copy.</p>
+      <section class="saved-drafts" aria-labelledby="savedDraftsHeading">
+        <h3 id="savedDraftsHeading">Saved invoices</h3>
+        <p class="draft-note">Saved only in this browser on this device. Avoid saving customer details on shared devices.</p>
+        <div class="draft-list" id="draftList" aria-live="polite"></div>
+      </section>
     </aside>
   </main>
 
@@ -214,6 +234,8 @@
     const items = document.getElementById('items');
     const invoiceForm = document.getElementById('invoiceForm');
     const status = document.getElementById('formStatus');
+    const draftList = document.getElementById('draftList');
+    const DRAFTS_KEY = 'saiKrapaInvoiceDrafts';
     const currency = new Intl.NumberFormat('en-IN', {
       style: 'currency',
       currency: 'INR',
@@ -342,10 +364,137 @@
       return `SKF-${date}-${suffix}`;
     }
 
+    function getDrafts() {
+      try {
+        const stored = localStorage.getItem(DRAFTS_KEY);
+        if (!stored) return [];
+        const drafts = JSON.parse(stored);
+        if (!Array.isArray(drafts)) throw new Error('Saved invoice data has an invalid format.');
+        return drafts.filter(draft =>
+          draft && typeof draft.id === 'string' &&
+          draft.fields && typeof draft.fields === 'object' &&
+          Array.isArray(draft.items)
+        );
+      } catch (error) {
+        console.error('Unable to read saved invoice drafts.', error);
+        status.textContent = 'Saved invoices could not be read from this browser. You can still create and print an invoice.';
+        return [];
+      }
+    }
+
+    function writeDrafts(drafts) {
+      try {
+        localStorage.setItem(DRAFTS_KEY, JSON.stringify(drafts));
+        renderDrafts(drafts);
+        return true;
+      } catch (error) {
+        console.error('Unable to save invoice drafts in this browser.', error);
+        status.textContent = 'Could not save the invoice in this browser. Check available storage and browser privacy settings.';
+        return false;
+      }
+    }
+
+    function captureDraft() {
+      const fields = {};
+      invoiceForm.querySelectorAll('input[id], select[id], textarea[id]').forEach(field => {
+        fields[field.id] = field.value;
+      });
+      const draftItems = [...items.querySelectorAll('tr')].map(row => ({
+        description: row.querySelector('.item-description').value,
+        quantity: row.querySelector('.qty input').value,
+        rate: row.querySelector('.rate input').value
+      }));
+      return {
+        id: fields.invoiceNo.trim() || createInvoiceNumber(),
+        invoiceNo: fields.invoiceNo.trim(),
+        customerName: fields.customerName.trim(),
+        invoiceDate: fields.invoiceDate,
+        updatedAt: new Date().toISOString(),
+        fields,
+        items: draftItems
+      };
+    }
+
+    function renderDrafts(drafts = getDrafts()) {
+      draftList.replaceChildren();
+      if (!drafts.length) {
+        const empty = document.createElement('p');
+        empty.className = 'draft-empty';
+        empty.textContent = 'No saved invoices yet.';
+        draftList.append(empty);
+        return;
+      }
+
+      drafts.slice().sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || ''))).forEach(draft => {
+        const entry = document.createElement('div');
+        entry.className = 'draft-entry';
+        const info = document.createElement('div');
+        info.className = 'draft-info';
+        const title = document.createElement('strong');
+        title.textContent = draft.invoiceNo || draft.id;
+        const detail = document.createElement('span');
+        detail.textContent = `${draft.customerName || 'Unnamed customer'} · ${draft.invoiceDate || 'No date'}`;
+        info.append(title, detail);
+
+        const actions = document.createElement('div');
+        actions.className = 'draft-actions';
+        const loadButton = document.createElement('button');
+        loadButton.type = 'button';
+        loadButton.textContent = 'Load';
+        loadButton.setAttribute('aria-label', `Load invoice ${draft.invoiceNo || draft.id}`);
+        loadButton.addEventListener('click', () => loadDraft(draft.id));
+        const deleteButton = document.createElement('button');
+        deleteButton.type = 'button';
+        deleteButton.className = 'delete-draft';
+        deleteButton.textContent = 'Delete';
+        deleteButton.setAttribute('aria-label', `Delete invoice ${draft.invoiceNo || draft.id}`);
+        deleteButton.addEventListener('click', () => deleteDraft(draft.id));
+        actions.append(loadButton, deleteButton);
+        entry.append(info, actions);
+        draftList.append(entry);
+      });
+    }
+
+    function saveDraft() {
+      const draft = captureDraft();
+      const drafts = getDrafts();
+      const index = drafts.findIndex(existing => existing.id === draft.id);
+      if (index >= 0) drafts[index] = draft;
+      else drafts.push(draft);
+      if (writeDrafts(drafts)) status.textContent = `Invoice ${draft.invoiceNo || draft.id} saved in this browser.`;
+    }
+
+    function loadDraft(id) {
+      const draft = getDrafts().find(existing => existing.id === id);
+      if (!draft) {
+        status.textContent = 'That saved invoice could not be found.';
+        renderDrafts();
+        return;
+      }
+      if (!window.confirm('Replace the current form with this saved invoice?')) return;
+      Object.entries(draft.fields).forEach(([fieldId, value]) => {
+        const field = document.getElementById(fieldId);
+        if (field) field.value = value;
+      });
+      items.replaceChildren();
+      draft.items.forEach(item => addRow(item.description, item.quantity, item.rate));
+      if (!draft.items.length) addRow();
+      status.textContent = `Invoice ${draft.invoiceNo || draft.id} loaded.`;
+      calculate();
+    }
+
+    function deleteDraft(id) {
+      const draft = getDrafts().find(existing => existing.id === id);
+      if (!draft || !window.confirm(`Delete saved invoice ${draft.invoiceNo || draft.id}?`)) return;
+      const drafts = getDrafts().filter(existing => existing.id !== id);
+      if (writeDrafts(drafts)) status.textContent = `Saved invoice ${draft.invoiceNo || draft.id} deleted.`;
+    }
+
     function resetInvoice() {
       invoiceForm.reset();
       document.getElementById('invoiceNo').value = createInvoiceNumber();
       document.getElementById('invoiceDate').value = localDateValue();
+      document.getElementById('dueDate').value = '';
       document.getElementById('paymentStatus').value = 'Unpaid';
       document.getElementById('paymentMethod').value = '';
       document.getElementById('taxRate').value = '0';
@@ -356,6 +505,7 @@
     }
 
     document.getElementById('addItem').addEventListener('click', () => addRow());
+    document.getElementById('saveDraft').addEventListener('click', saveDraft);
     document.getElementById('taxRate').addEventListener('input', calculate);
     document.getElementById('discount').addEventListener('input', calculate);
     document.getElementById('printBill').addEventListener('click', () => {
@@ -371,6 +521,7 @@
     });
 
     resetInvoice();
+    renderDrafts();
     const params = new URLSearchParams(window.location.search);
     const item = params.get('item');
     const price = params.get('price');
