@@ -121,10 +121,10 @@
         return { text: 'Monthly plans include lunch, lunch and dinner, or an office/family plan. Pricing and service availability are confirmed by the team. Use the tiffin enquiry form to request a call back.', link: { href: '#tiffin-enquiry', label: 'Open tiffin enquiry form' } };
       }
       if (/price|menu|meal|food|thali|bowl/.test(text)) {
-        return { text: 'The menu currently lists Classic Thali (₹149), Healthy Bowl (₹189), and Family Feast (₹599). Menu prices are shown on the page; the + buttons open a draft bill, not an online checkout.' };
+        return { text: 'The menu currently lists Classic Thali (₹149), Healthy Bowl (₹189), and Family Feast (₹599). Use the + buttons to add items to your cart, then send an order enquiry. The kitchen will confirm availability and delivery; no online payment is collected.' };
       }
       if (/order|delivery|deliver|payment|pay/.test(text)) {
-        return { text: 'This page does not take online orders or payments. For monthly tiffin, submit the enquiry form and the team will confirm pricing and delivery availability for your area.', link: { href: '#tiffin-enquiry', label: 'Ask about monthly tiffin' } };
+        return { text: 'Add menu items to your cart, then send an order enquiry with your name, mobile number, and delivery area. The kitchen will confirm availability and delivery details. No online payment is collected. For monthly tiffin, use the tiffin enquiry form.', link: { href: '#menu', label: 'Browse the menu' } };
       }
       return { text: 'I can help with menu items, monthly tiffin plans, and how to contact the team. Choose a suggestion below or ask a question.' };
     }
