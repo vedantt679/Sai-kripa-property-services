@@ -71,13 +71,24 @@
     <div class="cart-head"><h2 id="cartHeading">Your cart</h2><button class="cart-close" id="cartClose" type="button" aria-label="Close cart">×</button></div>
     <div class="cart-lines" id="cartLines" aria-live="polite"></div>
     <div class="cart-total"><span>Subtotal</span><span id="cartSubtotal">₹0</span></div>
-    <p class="cart-hint">Submitting shares your order and contact details with the kitchen through Google Sheets so they can follow up. Delivery availability and any extra charges will be confirmed. No online payment is collected here.</p>
+    <p class="cart-hint">Submitting shares your order and contact details with the kitchen through Google Sheets so they can follow up. Delivery availability and any extra charges will be confirmed. Pay online by UPI below, then send your order.</p>
     <form class="cart-checkout" id="cartCheckout">
       <div><label for="cartCustomerName">Your name</label><input id="cartCustomerName" name="name" autocomplete="name" maxlength="100" required></div>
       <div><label for="cartCustomerPhone">Mobile number</label><input id="cartCustomerPhone" name="phone" type="tel" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" autocomplete="tel" placeholder="10-digit mobile number" required></div>
       <div><label for="cartDeliveryArea">Delivery area</label><input id="cartDeliveryArea" name="area" maxlength="120" autocomplete="address-level2" required></div>
       <div><label for="cartOrderNotes">Order notes (optional)</label><textarea id="cartOrderNotes" name="notes" rows="2" maxlength="300" placeholder="Allergies or special instructions"></textarea></div>
-      <button class="cart-submit" id="cartSubmit" type="submit">Send order enquiry</button>
+      <div style="border:1px solid #d8e2d8;border-radius:14px;padding:16px;text-align:center;background:#f7fbf7">
+        <button class="cart-submit" id="upiPayBtn" type="button" style="background:#5f259f">Pay with UPI (QR)</button>
+        <div id="upiQr" style="display:none;margin-top:14px">
+          <div id="upiQrBox" style="display:flex;justify-content:center"></div>
+          <p id="upiAmount" style="font-weight:800;margin:10px 0 4px"></p>
+          <p style="color:#667268;font-size:13px;margin:0 0 10px">Kisi bhi UPI app se scan karke pay karein. Amount pehle se bhara hai.</p>
+          <a id="upiAppLink" href="#" style="display:inline-block;padding:12px 20px;border-radius:10px;background:#184d36;color:#fff;font-weight:800;text-decoration:none">UPI app mein kholo</a>
+          <p style="color:#667268;font-size:13px;margin:12px 0 0">Payment ke baad neeche order bhej dein. Kitchen payment check karke confirm karega.</p>
+        </div>
+      </div>
+      <div><label for="cartUtr">UPI UTR / Transaction ID (payment ke baad)</label><input id="cartUtr" name="utr" maxlength="30" placeholder="Optional"></div>
+      <button class="cart-submit" id="cartSubmit" type="submit">Send order</button>
       <p class="cart-status" id="cartStatus" role="status" aria-live="polite"></p>
     </form>
   </aside>
@@ -158,7 +169,7 @@
       }
       cartSubtotal.textContent=formatCartMoney(currentCartTotal());
       cartSubmit.disabled=!cart.size||cartRequestSent;
-      cartSubmit.textContent=cartRequestSent?'Enquiry sent — awaiting confirmation':'Send order enquiry';
+      cartSubmit.textContent=cartRequestSent?'Order sent — awaiting confirmation':'Send order';
     }
 
     function addCartItem(name,price){
@@ -244,11 +255,11 @@
         name:data.get('name').trim(),
         phone:data.get('phone').trim(),
         deliveryArea:data.get('area').trim(),
-        orderNotes:data.get('notes').trim(),
+        orderNotes:(data.get('notes').trim()+(data.get('utr')&&data.get('utr').trim()?' | UPI UTR: '+data.get('utr').trim():'' )),
         source:'Cloud Kitchen Website Cart'
       };
       cartSubmit.disabled=true;
-      setCartStatus('Sending your order enquiry…');
+      setCartStatus('Sending your order…');
       try{
         await fetch(SHEET_ENDPOINT,{
           method:'POST',
@@ -258,7 +269,7 @@
           body:JSON.stringify(payload)
         });
         cartRequestSent=true;
-        setCartStatus('Your order enquiry was sent. The kitchen must confirm availability, delivery, and final charges. No payment was taken.','success');
+        setCartStatus('Your order was sent. The kitchen will verify your UPI payment and confirm availability and delivery.','success');
         renderCart();
       }catch(error){
         console.error('Could not submit cloud kitchen cart order enquiry to Google Sheets.',error);
@@ -270,5 +281,27 @@
 
   </script>
   <script src="site-chatbot.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    (function(){
+      var UPI_ID='9575957549@ybl';
+      var PAYEE='Sai Krapa Enterprise';
+      var btn=document.getElementById('upiPayBtn');
+      if(!btn)return;
+      btn.addEventListener('click',function(){
+        var totalText=document.getElementById('cartSubtotal').textContent.replace(/[^0-9.]/g,'');
+        var amount=parseFloat(totalText||'0');
+        if(!amount||amount<=0){alert('Pehle cart mein items add karein.');return;}
+        var note='Sai Krapa Cloud Kitchen Order';
+        var upi='upi://pay?pa='+encodeURIComponent(UPI_ID)+'&pn='+encodeURIComponent(PAYEE)+'&am='+amount.toFixed(2)+'&cu=INR&tn='+encodeURIComponent(note);
+        var box=document.getElementById('upiQrBox');
+        box.innerHTML='';
+        new QRCode(box,{text:upi,width:220,height:220,correctLevel:QRCode.CorrectLevel.M});
+        document.getElementById('upiAmount').textContent='Pay ₹'+amount.toLocaleString('en-IN')+' to '+PAYEE;
+        document.getElementById('upiAppLink').href=upi;
+        document.getElementById('upiQr').style.display='block';
+      });
+    })();
+  </script>
 </body>
 </html>
