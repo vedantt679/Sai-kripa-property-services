@@ -58,7 +58,7 @@ input,select,textarea{padding:9px;border:1px solid #cbd5e1;border-radius:8px;mar
 <h3 style="margin-top:0">Live Orders Database (Cloud Kitchen)</h3>
 <p class="note">Website se aaye asli orders yahan dikhenge. Dekhne ke liye apne Google account se login karo.</p>
 <button class="btn" id="liveOrdersLogin" type="button">Google se login karke orders dekho</button>
-<div id="liveOrdersList" style="margin-top:14px"></div>
+<button class="btn" id="seedDb" type="button" style="margin-left:8px">Database setup karo (sab collections + products)</button><p class="note" id="seedStatus"></p><div id="liveOrdersList" style="margin-top:14px"></div>
 </div>
 <div id="t-orders"></div></section>
 
@@ -197,6 +197,49 @@ document.addEventListener('DOMContentLoaded',function(){
     });
   }
   start();
+});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var btn=document.getElementById('seedDb');
+  var status=document.getElementById('seedStatus');
+  if(!btn)return;
+  var products=[
+    ['Cheese Maggi',99,'https://images.pexels.com/photos/8108148/pexels-photo-8108148.jpeg?auto=compress&cs=tinysrgb&w=600','Maggi'],
+    ['Peri Peri Maggi',79,'https://images.pexels.com/photos/32371302/pexels-photo-32371302.jpeg?auto=compress&cs=tinysrgb&w=600','Maggi'],
+    ['Paneer Sandwich',149,'https://images.pexels.com/photos/15110224/pexels-photo-15110224.jpeg?auto=compress&cs=tinysrgb&w=600','Snacks'],
+    ['Cheese Burger',149,'https://images.pexels.com/photos/1639557/pexels-photo-1639557.jpeg?auto=compress&cs=tinysrgb&w=600','Snacks'],
+    ['Bread Pizza (2 pc)',179,'https://images.pexels.com/photos/11044495/pexels-photo-11044495.jpeg?auto=compress&cs=tinysrgb&w=600','Snacks'],
+    ['White Sauce Pasta',199,'https://images.pexels.com/photos/14930724/pexels-photo-14930724.jpeg?auto=compress&cs=tinysrgb&w=600','Snacks'],
+    ['Paneer Roll',149,'https://images.pexels.com/photos/461198/pexels-photo-461198.jpeg?auto=compress&cs=tinysrgb&w=600','Snacks'],
+    ['Loaded Fries',149,'https://images.pexels.com/photos/20535802/pexels-photo-20535802.jpeg?auto=compress&cs=tinysrgb&w=600','Snacks'],
+    ['Cold Coffee',99,'https://images.pexels.com/photos/27408440/pexels-photo-27408440.jpeg?auto=compress&cs=tinysrgb&w=600','Beverages'],
+    ['Virgin Mojito',99,'https://images.pexels.com/photos/5335722/pexels-photo-5335722.jpeg?auto=compress&cs=tinysrgb&w=600','Beverages'],
+    ['Fresh Lime Soda',69,'https://images.pexels.com/photos/8679350/pexels-photo-8679350.jpeg?auto=compress&cs=tinysrgb&w=600','Beverages'],
+    ['Masala Chai',49,'https://images.pexels.com/photos/12865880/pexels-photo-12865880.jpeg?auto=compress&cs=tinysrgb&w=600','Beverages']
+  ];
+  btn.addEventListener('click',function(){
+    if(!window.SaiKrapaOrders){status.textContent='Database script load ho raha hai, dobara try karo.';return;}
+    status.textContent='Setup ho raha hai... pehle Google login hoga.';
+    SaiKrapaOrders.onAdmin(function(user,fb){
+      if(!user){SaiKrapaOrders.adminLogin();return;}
+      if((user.email||'').toLowerCase()!=='vedantt679@gmail.com'){status.textContent='Ye account admin nahi hai.';return;}
+      var db=fb.db;
+      var now=firebase.firestore.FieldValue.serverTimestamp();
+      var jobs=[];
+      products.forEach(function(p){
+        jobs.push(db.collection('products').doc(p[0].toLowerCase().replace(/[^a-z0-9]+/g,'-')).set({name:p[0],price:p[1],image:p[2],category:p[3],stock:100,active:true,updatedAt:now},{merge:true}));
+      });
+      jobs.push(db.collection('settings').doc('website').set({businessName:'Sai Krapa Enterprise',upiId:'9575957549@ybl',deliveryCharge:0,minOrder:0,updatedAt:now},{merge:true}));
+      jobs.push(db.collection('content').doc('cloud-kitchen-banner').set({title:'Sai Krapa Cloud Kitchen',type:'banner',active:true,updatedAt:now},{merge:true}));
+      ['users','customers','employees','inventory','analytics'].forEach(function(c){
+        jobs.push(db.collection(c).doc('_schema').set({note:'Collection ready',createdAt:now},{merge:true}));
+      });
+      Promise.all(jobs).then(function(){
+        status.textContent='Ho gaya! Sab collections ban gaye aur 12 products database mein aa gaye.';
+      }).catch(function(e){status.textContent='Error: '+e.message;});
+    });
+  });
 });
 </script>
 </body></html>
