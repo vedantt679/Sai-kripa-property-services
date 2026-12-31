@@ -110,5 +110,6 @@ function quick(q){toggleChat(true);addMsg(q,'me');setTimeout(function(){addMsg(r
 function sendChat(){var inp=document.getElementById('chatInput'),q=inp.value.trim();if(!q)return;inp.value='';addMsg(q,'me');setTimeout(function(){addMsg(reply(q),'bot');},300);}
 renderChips();render();renderCart();
 </script>
+  <script src="site-auth.js" defer></script>
 </body>
 </html>
