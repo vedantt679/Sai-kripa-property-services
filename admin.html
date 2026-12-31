@@ -54,6 +54,12 @@ input,select,textarea{padding:9px;border:1px solid #cbd5e1;border-radius:8px;mar
 <input id="oName" placeholder="Customer"><input id="oPhone" placeholder="Phone">
 <input id="oProd" placeholder="Product / Package"><input id="oAmt" type="number" placeholder="Amount ₹">
 <input id="oMonth" type="month"><button class="btn" onclick="addRow('orders',['oName','oPhone','oProd','oAmt','oMonth'])">Add Order</button>
+<div id="liveOrders" style="margin-bottom:24px;border:1px solid #d8e2d8;border-radius:14px;padding:16px;background:#f7fbf7">
+<h3 style="margin-top:0">Live Orders Database (Cloud Kitchen)</h3>
+<p class="note">Website se aaye asli orders yahan dikhenge. Dekhne ke liye apne Google account se login karo.</p>
+<button class="btn" id="liveOrdersLogin" type="button">Google se login karke orders dekho</button>
+<div id="liveOrdersList" style="margin-top:14px"></div>
+</div>
 <div id="t-orders"></div></section>
 
 <section id="s-services"><h2>Services — Add / Edit / Delete</h2>
@@ -159,4 +165,38 @@ seoDesc.value=seo.d||'';seoKeys.value=seo.k||'';
 const tr=JSON.parse(localStorage.getItem('skTrack')||'{}');gaId.value=tr.ga||'';pxId.value=tr.px||'';render()}
 function logout(){sessionStorage.removeItem('skLogin');location.reload()}
 if(sessionStorage.getItem('skLogin'))openApp();
-</script><script src="site-chatbot.js" defer></script></body></html>
+</script><script src="site-chatbot.js" defer></script><script src="orders-db.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var btn=document.getElementById('liveOrdersLogin');
+  var list=document.getElementById('liveOrdersList');
+  if(!btn)return;
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  btn.addEventListener('click',function(){ if(window.SaiKrapaOrders) SaiKrapaOrders.adminLogin(); });
+  function start(){
+    if(!window.SaiKrapaOrders){setTimeout(start,500);return;}
+    SaiKrapaOrders.onAdmin(function(user,fb){
+      if(!user){list.innerHTML='';btn.style.display='';return;}
+      if((user.email||'').toLowerCase()!=='vedantt679@gmail.com'){list.innerHTML='<p class="note">Ye account admin nahi hai.</p>';return;}
+      btn.style.display='none';
+      SaiKrapaOrders.list(fb,function(rows,err){
+        if(err){list.innerHTML='<p class="note">Orders load nahi hue: '+esc(err.message)+'</p>';return;}
+        if(!rows.length){list.innerHTML='<p class="note">Abhi koi order nahi aaya hai.</p>';return;}
+        list.innerHTML=rows.map(function(o){
+          var when=o.createdAt&&o.createdAt.toDate?o.createdAt.toDate().toLocaleString('en-IN'):'';
+          var opts=['Pending','Confirmed','Preparing','Delivered','Cancelled'].map(function(s){return '<option'+(o.status===s?' selected':'')+'>'+s+'</option>';}).join('');
+          return '<div style="border:1px solid #e2e8e2;border-radius:12px;padding:12px;margin-bottom:10px;background:#fff">'
+            +'<b>'+esc(o.name)+'</b> · '+esc(o.phone)+' · <b>₹'+esc(o.amount)+'</b><br>'
+            +esc(o.items)+'<br><span class="note">'+esc(o.deliveryArea)+' · '+esc(when)+(o.notes?' · '+esc(o.notes):'')+'</span><br>'
+            +'Status: <select data-order-status="'+esc(o.id)+'">'+opts+'</select></div>';
+        }).join('');
+        list.querySelectorAll('[data-order-status]').forEach(function(sel){
+          sel.addEventListener('change',function(){ SaiKrapaOrders.setStatus(fb,sel.getAttribute('data-order-status'),sel.value); });
+        });
+      });
+    });
+  }
+  start();
+});
+</script>
+</body></html>

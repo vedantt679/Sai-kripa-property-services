@@ -260,6 +260,7 @@
       };
       cartSubmit.disabled=true;
       setCartStatus('Sending your order…');
+      if(window.SaiKrapaOrders){SaiKrapaOrders.save({name:payload.name,phone:payload.phone,items:product,amount:parseFloat(payload.amount),deliveryArea:payload.deliveryArea,notes:payload.orderNotes,source:'Cloud Kitchen Website'}).catch(function(e){console.error('Orders DB save failed',e);});}
       try{
         await fetch(SHEET_ENDPOINT,{
           method:'POST',
@@ -303,5 +304,6 @@
       });
     })();
   </script>
+  <script src="orders-db.js" defer></script>
 </body>
 </html>
