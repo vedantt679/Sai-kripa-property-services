@@ -171,7 +171,7 @@
           <h2 id="paymentHeading">Payment details</h2>
           <div class="field"><label for="paymentStatus">Payment status</label><select id="paymentStatus" name="paymentStatus"><option>Unpaid</option><option>Paid</option><option>Partially paid</option></select></div>
           <div class="field"><label for="paymentMethod">Payment method (optional)</label><select id="paymentMethod" name="paymentMethod"><option value="">Not specified</option><option>Cash</option><option>UPI</option><option>Bank transfer</option><option>Card</option><option>Other</option></select></div>
-          <p class="meta-help">This invoice form does not collect or process payments.</p>
+          <p class="meta-help">Pay online by scanning the UPI QR on this invoice.</p>
         </section>
       </div>
 
@@ -199,6 +199,14 @@
           </tbody>
         </table>
 
+      <div id="upiQrBlock" style="display:flex;gap:18px;align-items:center;margin:22px 0;padding:16px;border:1px solid #d8e2d8;border-radius:14px;background:#f7fbf7">
+        <div id="invoiceQrBox" style="background:#fff;padding:8px;border-radius:10px;line-height:0"></div>
+        <div>
+          <b style="font-size:17px">Pay with UPI</b>
+          <p id="invoiceQrAmount" style="margin:6px 0;font-weight:800;color:#184d36"></p>
+          <p style="margin:0;color:#667268;font-size:13px">QR scan karke payment karein. Amount pehle se bhara hai.<br>UPI ID: 9575957549@ybl</p>
+        </div>
+      </div>
       <div class="notes-area">
         <div class="field"><label for="invoiceNotes">Notes</label><textarea id="invoiceNotes" name="invoiceNotes" placeholder="Optional message for the customer"></textarea></div>
         <div class="field"><label for="terms">Payment terms</label><textarea id="terms" name="terms" placeholder="Optional payment terms"></textarea></div>
@@ -536,5 +544,32 @@
     }
   </script>
   <script src="site-chatbot.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    (function(){
+      var UPI_ID='9575957549@ybl';
+      var PAYEE='Sai Krapa Enterprise';
+      var box=document.getElementById('invoiceQrBox');
+      var amountEl=document.getElementById('invoiceQrAmount');
+      var totalEl=document.getElementById('printGrandTotal');
+      if(!box||!totalEl)return;
+      var last='';
+      function render(){
+        var amount=parseFloat((totalEl.textContent||'').replace(/[^0-9.]/g,'')||'0');
+        var key=amount.toFixed(2);
+        if(key===last)return;
+        last=key;
+        box.innerHTML='';
+        var inv=(document.getElementById('invoiceNo')||{}).value||'';
+        var upi='upi://pay?pa='+encodeURIComponent(UPI_ID)+'&pn='+encodeURIComponent(PAYEE)+'&am='+key+'&cu=INR&tn='+encodeURIComponent('Sai Krapa Invoice'+(inv?' '+inv:''));
+        new QRCode(box,{text:upi,width:150,height:150,correctLevel:QRCode.CorrectLevel.M});
+        amountEl.textContent=amount>0?('Pay ₹'+amount.toLocaleString('en-IN',{minimumFractionDigits:2})):'Amount daalte hi QR ban jayega';
+      }
+      new MutationObserver(render).observe(totalEl,{childList:true,characterData:true,subtree:true});
+      document.addEventListener('input',function(){setTimeout(render,50);});
+      window.addEventListener('beforeprint',render);
+      render();
+    })();
+  </script>
 </body>
 </html>
