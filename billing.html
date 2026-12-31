@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">  <meta name="robots" content="noindex,nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Create, calculate, and print a customer invoice for Sai Krapa Enterprise Foods.">
+  <title>Invoice | Sai Krapa Enterprise Foods</title>
+  <link rel="icon" href="logo.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="site-chatbot.css">
+  <style>
+    :root {
+      color-scheme: light;
+      --green: #184d36;
+      --orange: #e86a33;
+      --ink: #17211b;
+      --muted: #637067;
+      --line: #dfe6df;
+      --page: #eef3ef;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.5 Arial, sans-serif; }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    .topbar { background: #fff; border-bottom: 1px solid var(--line); }
+    .topbar-inner { max-width: 1160px; min-height: 72px; margin: auto; padding: 10px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 800; text-decoration: none; }
+    .brand img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; }
+    .back-link { color: var(--green); font-weight: 700; text-decoration: none; }
+    .layout { max-width: 1160px; margin: 26px auto 50px; padding: 0 24px; display: grid; grid-template-columns: minmax(0, 1fr) 290px; align-items: start; gap: 22px; }
+    .invoice, .summary { background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 10px 32px #17211b0d; }
+    .invoice { min-width: 0; padding: 32px; }
+    .invoice-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; padding-bottom: 24px; border-bottom: 2px solid var(--green); }
+    .eyebrow { color: var(--muted); font-size: 12px; font-weight: 800; letter-spacing: .08em; }
+    h1 { margin: 4px 0 0; color: var(--green); font-size: 32px; }
+    .seller { max-width: 360px; text-align: right; }
+    .seller-name { width: 100%; border: 0; background: transparent; color: var(--green); font-size: 18px; font-weight: 800; text-align: right; }
+    .seller-meta { display: grid; gap: 7px; margin-top: 8px; }
+    .seller-meta input { width: 100%; border: 0; color: var(--muted); text-align: right; }
+    .doc-meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 20px 0 24px; }
+    .parties { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-bottom: 28px; }
+    .party h2, .items-heading { margin: 0 0 12px; color: var(--green); font-size: 15px; }
+    .field label { display: block; margin-bottom: 6px; color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+    .field input, .field select, .field textarea { width: 100%; min-height: 42px; padding: 10px 11px; border: 1px solid #cbd5ce; border-radius: 8px; background: #fff; color: var(--ink); }
+    .field textarea { min-height: 68px; resize: vertical; }
+    .field + .field { margin-top: 12px; }
+    .meta-help { margin: 6px 0 0; color: var(--muted); font-size: 12px; }
+    .table-scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 600px; }
+    th { padding: 11px 8px; background: #f2f6f2; color: var(--muted); font-size: 11px; text-align: left; text-transform: uppercase; }
+    td { padding: 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+    td input { width: 100%; min-width: 65px; padding: 9px 8px; border: 1px solid #d7dfd9; border-radius: 7px; }
+    td .item-description { min-width: 180px; }
+    .amount-cell { min-width: 95px; white-space: nowrap; font-weight: 700; }
+    .remove-item { width: 34px; height: 34px; border: 0; border-radius: 50%; background: #fff1ed; color: #a33c22; font-size: 20px; }
+    .items-actions { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 12px 0 24px; }
+    .secondary-button { padding: 9px 13px; border: 1px solid #b9cbbd; border-radius: 8px; background: #fff; color: var(--green); font-weight: 700; }
+    .items-help { color: var(--muted); font-size: 12px; }
+    .notes-area { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; padding-top: 20px; border-top: 1px solid var(--line); }
+    .print-totals { display: none; width: min(100%, 390px); margin: 20px 0 20px auto; }
+    .summary { position: sticky; top: 18px; padding: 22px; }
+    .summary h2 { margin: 0 0 14px; font-size: 20px; }
+    .sum-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+    .sum-row label { font-size: 14px; }
+    .sum-row input { width: 90px; padding: 8px; border: 1px solid #cbd5ce; border-radius: 7px; text-align: right; }
+    .sum-row.total { margin-top: 6px; border: 0; color: var(--green); font-size: 21px; font-weight: 800; }
+    .actions { display: grid; gap: 9px; margin-top: 18px; }
+    .primary-button, .plain-button { padding: 12px 14px; border: 0; border-radius: 9px; font-weight: 800; }
+    .primary-button { background: var(--green); color: #fff; }
+    .plain-button { background: #edf2ed; color: var(--green); }
+    .summary-note { color: var(--muted); font-size: 12px; line-height: 1.55; }
+    .form-status { min-height: 20px; margin: 10px 0 0; color: #a33c22; font-size: 13px; }
+    .print-only { display: none; }
+    .saved-drafts { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+    .saved-drafts h3 { margin: 0 0 6px; font-size: 15px; }
+    .draft-note { margin: 0 0 10px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .draft-list { display: grid; gap: 8px; }
+    .draft-empty { color: var(--muted); font-size: 13px; }
+    .draft-entry { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 9px; border: 1px solid var(--line); border-radius: 9px; }
+    .draft-info { min-width: 0; }
+    .draft-info strong, .draft-info span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .draft-info strong { font-size: 13px; }
+    .draft-info span { color: var(--muted); font-size: 11px; }
+    .draft-actions { display: flex; flex: none; gap: 5px; }
+    .draft-actions button { padding: 6px 8px; border: 1px solid #b9cbbd; border-radius: 7px; background: #fff; color: var(--green); font-size: 12px; font-weight: 700; }
+    .draft-actions .delete-draft { border-color: #f2d0c8; color: #a33c22; }
+
+    @media (max-width: 850px) {
+      .layout { grid-template-columns: 1fr; }
+      .summary { position: static; }
+    }
+    @media (max-width: 580px) {
+      .topbar-inner { padding: 10px 14px; }
+      .layout { margin-top: 14px; padding: 0 12px; }
+      .invoice { padding: 20px 15px; }
+      .invoice-heading { flex-direction: column; }
+      .seller { width: 100%; max-width: none; text-align: left; }
+      .seller-name, .seller-meta input { text-align: left; }
+      .parties, .notes-area { grid-template-columns: 1fr; gap: 20px; }
+      .doc-meta { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .items-actions { align-items: flex-start; flex-direction: column; }
+    }
+    @media print {
+      @page { size: auto; margin: 14mm; }
+      body { background: #fff; color: #000; font-size: 11px; }
+      .topbar, .summary, .screen-only, .remove-item, .items-actions, .no-print, #skAssistantLauncher, #skAssistantPanel { display: none !important; }
+      .layout { display: block; max-width: none; margin: 0; padding: 0; }
+      .invoice { padding: 0; border: 0; border-radius: 0; box-shadow: none; }
+      .invoice-heading { padding-bottom: 12px; }
+      h1 { font-size: 26px; }
+      .field label { color: #555; }
+      .field input, .field textarea, .seller-name, .seller-meta input, td input { min-height: auto; padding: 2px 0; border: 0; border-radius: 0; background: transparent; color: #000; appearance: none; }
+      .field textarea { resize: none; }
+      .doc-meta, .parties { margin-top: 14px; margin-bottom: 18px; }
+      th { background: #f0f0f0 !important; print-color-adjust: exact; }
+      table { min-width: 0; }
+      td, th { padding: 7px 5px; }
+      td .item-description { min-width: 0; }
+      .amount-cell { min-width: 0; }
+      .notes-area { padding-top: 12px; }
+      .print-totals { display: table; border-collapse: collapse; }
+      .print-totals th, .print-totals td { padding: 6px 8px; border-bottom: 1px solid #ddd; }
+      .print-totals th { width: 60%; text-align: left; }
+      .print-totals .print-grand-total th, .print-totals .print-grand-total td { color: #000; font-size: 14px; font-weight: 800; }
+      .print-only { display: block; margin-top: 24px; }
+    }
+  </style>
+</head>
+<body data-sk-chat="billing">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="cloud-kitchen.html"><img src="logo.jpg" alt=""><span>Sai Krapa Enterprise Foods</span></a>
+      <a class="back-link" href="cloud-kitchen.html">← Back to menu</a>
+    </div>
+  </header>
+
+  <main class="layout">
+    <form class="invoice" id="invoiceForm">
+      <div class="invoice-heading">
+        <div>
+          <span class="eyebrow">CUSTOMER BILL</span>
+          <h1>Invoice</h1>
+        </div>
+        <div class="seller">
+          <label class="eyebrow" for="sellerName">FROM</label>
+          <input class="seller-name" id="sellerName" name="sellerName" value="Sai Krapa Enterprise Foods" required>
+          <div class="seller-meta">
+            <input id="sellerAddress" name="sellerAddress" aria-label="Seller address" placeholder="Business address (optional)">
+            <input id="sellerPhone" name="sellerPhone" type="tel" aria-label="Seller phone" placeholder="Business phone (optional)">
+            <input id="sellerEmail" name="sellerEmail" type="email" aria-label="Seller email" value="contact@saikrapa.in">
+            <input id="sellerGstin" name="sellerGstin" aria-label="Seller GSTIN" placeholder="GSTIN (if applicable)">
+          </div>
+        </div>
+      </div>
+
+      <div class="doc-meta">
+        <div class="field"><label for="invoiceNo">Invoice number</label><input id="invoiceNo" name="invoiceNo" maxlength="40" required></div>
+        <div class="field"><label for="invoiceDate">Invoice date</label><input id="invoiceDate" name="invoiceDate" type="date" required></div>
+        <div class="field"><label for="dueDate">Due date (optional)</label><input id="dueDate" name="dueDate" type="date"></div>
+      </div>
+
+      <div class="parties">
+        <section class="party" aria-labelledby="customerHeading">
+          <h2 id="customerHeading">Bill to</h2>
+          <div class="field"><label for="customerName">Customer name</label><input id="customerName" name="customerName" autocomplete="name" required></div>
+          <div class="field"><label for="customerPhone">Phone</label><input id="customerPhone" name="customerPhone" type="tel" autocomplete="tel"></div>
+          <div class="field"><label for="customerAddress">Billing / delivery address</label><textarea id="customerAddress" name="customerAddress" autocomplete="street-address"></textarea></div>
+          <div class="field"><label for="customerGstin">Customer GSTIN (optional)</label><input id="customerGstin" name="customerGstin" maxlength="15" autocomplete="off"></div>
+        </section>
+        <section class="party" aria-labelledby="paymentHeading">
+          <h2 id="paymentHeading">Payment details</h2>
+          <div class="field"><label for="paymentStatus">Payment status</label><select id="paymentStatus" name="paymentStatus"><option>Unpaid</option><option>Paid</option><option>Partially paid</option></select></div>
+          <div class="field"><label for="paymentMethod">Payment method (optional)</label><select id="paymentMethod" name="paymentMethod"><option value="">Not specified</option><option>Cash</option><option>UPI</option><option>Bank transfer</option><option>Card</option><option>Other</option></select></div>
+          <p class="meta-help">Pay online by scanning the UPI QR on this invoice.</p>
+        </section>
+      </div>
+
+      <section aria-labelledby="itemsHeading">
+        <h2 class="items-heading" id="itemsHeading">Items and services</h2>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">Description</th><th scope="col">Qty</th><th scope="col">Rate (₹)</th><th scope="col">Amount (₹)</th><th scope="col" class="screen-only" aria-label="Remove item"></th></tr></thead>
+            <tbody id="items"></tbody>
+          </table>
+        </div>
+        <div class="items-actions screen-only">
+          <button class="secondary-button" id="addItem" type="button">+ Add item</button>
+          <span class="items-help">Enter each item’s quantity and unit rate. Amounts calculate automatically.</span>
+        </div>
+      </section>
+
+        <table class="print-totals" aria-label="Invoice totals for printing">
+          <tbody>
+            <tr><th scope="row">Subtotal</th><td id="printSubtotal">₹0.00</td></tr>
+            <tr><th scope="row">Discount</th><td id="printDiscount">₹0.00</td></tr>
+            <tr><th scope="row">Taxable amount</th><td id="printTaxable">₹0.00</td></tr>
+            <tr><th scope="row">Tax (<span id="printTaxRate">0%</span>)</th><td id="printTaxAmount">₹0.00</td></tr>
+            <tr class="print-grand-total"><th scope="row">Total due</th><td id="printGrandTotal">₹0.00</td></tr>
+          </tbody>
+        </table>
+
+      <div id="upiQrBlock" style="display:flex;gap:18px;align-items:center;margin:22px 0;padding:16px;border:1px solid #d8e2d8;border-radius:14px;background:#f7fbf7">
+        <div id="invoiceQrBox" style="background:#fff;padding:8px;border-radius:10px;line-height:0"></div>
+        <div>
+          <b style="font-size:17px">Pay with UPI</b>
+          <p id="invoiceQrAmount" style="margin:6px 0;font-weight:800;color:#184d36"></p>
+          <p style="margin:0;color:#667268;font-size:13px">QR scan karke payment karein. Amount pehle se bhara hai.<br>UPI ID: 9575957549@ybl</p>
+        </div>
+      </div>
+      <div class="notes-area">
+        <div class="field"><label for="invoiceNotes">Notes</label><textarea id="invoiceNotes" name="invoiceNotes" placeholder="Optional message for the customer"></textarea></div>
+        <div class="field"><label for="terms">Payment terms</label><textarea id="terms" name="terms" placeholder="Optional payment terms"></textarea></div>
+      </div>
+      <p class="print-only">Thank you for your business.</p>
+      <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+    </form>
+
+    <aside class="summary" aria-labelledby="summaryHeading">
+      <h2 id="summaryHeading">Invoice summary</h2>
+      <div class="sum-row"><span>Subtotal</span><strong id="subtotal">₹0.00</strong></div>
+      <div class="sum-row"><label for="discount">Discount (₹)</label><input id="discount" type="number" min="0" step="0.01" value="0"></div>
+      <div class="sum-row"><span>Taxable amount</span><strong id="taxableAmount">₹0.00</strong></div>
+      <div class="sum-row"><label for="taxRate">Tax rate (%)</label><input id="taxRate" type="number" min="0" max="100" step="0.01" value="0"></div>
+      <div class="sum-row"><span>Tax</span><strong id="taxAmount">₹0.00</strong></div>
+      <div class="sum-row total"><span>Total due</span><span id="grandTotal">₹0.00</span></div>
+      <p class="summary-note">Tax defaults to 0%. Confirm applicable tax and invoice requirements for your business before issuing a bill.</p>
+      <div class="actions">
+        <button class="primary-button" id="downloadPdf" type="button">Download PDF</button>
+        <button class="plain-button" id="printBill" type="button">Print</button>
+        <button class="plain-button" id="saveDraft" type="button">Save invoice draft</button>
+        <button class="plain-button" id="resetBill" type="button">Clear invoice</button>
+      </div>
+      <p class="summary-note">Download PDF seedha PDF file banayega QR ke saath. Print browser dialog kholega.</p>
+      <section class="saved-drafts" aria-labelledby="savedDraftsHeading">
+        <h3 id="savedDraftsHeading">Saved invoices</h3>
+        <p class="draft-note">Saved only in this browser on this device. Avoid saving customer details on shared devices.</p>
+        <div class="draft-list" id="draftList" aria-live="polite"></div>
+      </section>
+    </aside>
+  </main>
+
+  <script>
+    const items = document.getElementById('items');
+    const invoiceForm = document.getElementById('invoiceForm');
+    const status = document.getElementById('formStatus');
+    const draftList = document.getElementById('draftList');
+    const DRAFTS_KEY = 'saiKrapaInvoiceDrafts';
+    const currency = new Intl.NumberFormat('en-IN', {
+      style: 'currency',
+      currency: 'INR',
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+
+    function formatMoney(amountInPaise) {
+      return currency.format(amountInPaise / 100);
+    }
+
+    function toPaise(value) {
+      const amount = Number(value);
+      return Number.isFinite(amount) && amount > 0
+        ? Math.round((amount + Number.EPSILON) * 100)
+        : 0;
+    }
+
+    function addRow(description = '', quantity = '1', rate = '') {
+      const row = document.createElement('tr');
+      const descriptionCell = document.createElement('td');
+      const descriptionInput = document.createElement('input');
+      descriptionInput.className = 'item-description';
+      descriptionInput.type = 'text';
+      descriptionInput.maxLength = 120;
+      descriptionInput.required = true;
+      descriptionInput.placeholder = 'Item or service';
+      descriptionInput.setAttribute('aria-label', 'Item or service description');
+      descriptionInput.value = description;
+      descriptionCell.append(descriptionInput);
+
+      const quantityCell = document.createElement('td');
+      quantityCell.className = 'qty';
+      const quantityInput = document.createElement('input');
+      quantityInput.type = 'number';
+      quantityInput.min = '0.01';
+      quantityInput.step = '0.01';
+      quantityInput.required = true;
+      quantityInput.value = quantity;
+      quantityInput.setAttribute('aria-label', 'Quantity');
+      quantityCell.append(quantityInput);
+
+      const rateCell = document.createElement('td');
+      rateCell.className = 'rate';
+      const rateInput = document.createElement('input');
+      rateInput.type = 'number';
+      rateInput.min = '0';
+      rateInput.step = '0.01';
+      rateInput.required = true;
+      rateInput.placeholder = '0.00';
+      rateInput.value = rate;
+      rateInput.setAttribute('aria-label', 'Rate in rupees');
+      rateCell.append(rateInput);
+
+      const amountCell = document.createElement('td');
+      amountCell.className = 'amount-cell';
+      amountCell.textContent = formatMoney(0);
+
+      const actionCell = document.createElement('td');
+      actionCell.className = 'screen-only';
+      const removeButton = document.createElement('button');
+      removeButton.className = 'remove-item';
+      removeButton.type = 'button';
+      removeButton.textContent = '×';
+      removeButton.setAttribute('aria-label', 'Remove item');
+      actionCell.append(removeButton);
+
+      row.append(descriptionCell, quantityCell, rateCell, amountCell, actionCell);
+      row.querySelectorAll('input').forEach(input => input.addEventListener('input', calculate));
+      removeButton.addEventListener('click', () => {
+        row.remove();
+        calculate();
+      });
+      items.append(row);
+      calculate();
+    }
+
+    function calculate() {
+      let subtotalPaise = 0;
+      items.querySelectorAll('tr').forEach(row => {
+        const quantity = Number(row.querySelector('.qty input').value);
+        const ratePaise = toPaise(row.querySelector('.rate input').value);
+        const safeQuantity = Number.isFinite(quantity) && quantity > 0 ? quantity : 0;
+        const amountPaise = Math.round(safeQuantity * ratePaise);
+        row.querySelector('.amount-cell').textContent = formatMoney(amountPaise);
+        subtotalPaise += amountPaise;
+      });
+
+      const discountInput = document.getElementById('discount');
+      const discountPaise = Math.min(toPaise(discountInput.value), subtotalPaise);
+      if (toPaise(discountInput.value) > subtotalPaise) {
+        discountInput.value = (subtotalPaise / 100).toFixed(2);
+      }
+      const taxablePaise = Math.max(0, subtotalPaise - discountPaise);
+      const taxRateInput = document.getElementById('taxRate');
+      let taxRate = Number(taxRateInput.value);
+      if (!Number.isFinite(taxRate) || taxRate < 0) taxRate = 0;
+      if (taxRate > 100) {
+        taxRate = 100;
+        taxRateInput.value = '100';
+      }
+      const taxPaise = Math.round(taxablePaise * taxRate / 100);
+      const totalPaise = taxablePaise + taxPaise;
+
+      document.getElementById('subtotal').textContent = formatMoney(subtotalPaise);
+      document.getElementById('taxableAmount').textContent = formatMoney(taxablePaise);
+      document.getElementById('taxAmount').textContent = formatMoney(taxPaise);
+      document.getElementById('grandTotal').textContent = formatMoney(totalPaise);
+      document.getElementById('printSubtotal').textContent = formatMoney(subtotalPaise);
+      document.getElementById('printDiscount').textContent = formatMoney(discountPaise);
+      document.getElementById('printTaxable').textContent = formatMoney(taxablePaise);
+      document.getElementById('printTaxRate').textContent = `${taxRate}%`;
+      document.getElementById('printTaxAmount').textContent = formatMoney(taxPaise);
+      document.getElementById('printGrandTotal').textContent = formatMoney(totalPaise);
+      return { subtotalPaise, discountPaise, taxablePaise, taxPaise, totalPaise };
+    }
+
+    function localDateValue(date = new Date()) {
+      const localDate = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
+      return localDate.toISOString().slice(0, 10);
+    }
+
+    function createInvoiceNumber() {
+      const date = localDateValue().replaceAll('-', '');
+      const suffix = Math.random().toString(36).slice(2, 6).toUpperCase().padEnd(4, '0');
+      return `SKF-${date}-${suffix}`;
+    }
+
+    function getDrafts() {
+      try {
+        const stored = localStorage.getItem(DRAFTS_KEY);
+        if (!stored) return [];
+        const drafts = JSON.parse(stored);
+        if (!Array.isArray(drafts)) throw new Error('Saved invoice data has an invalid format.');
+        return drafts.filter(draft =>
+          draft && typeof draft.id === 'string' &&
+          draft.fields && typeof draft.fields === 'object' &&
+          Array.isArray(draft.items)
+        );
+      } catch (error) {
+        console.error('Unable to read saved invoice drafts.', error);
+        status.textContent = 'Saved invoices could not be read from this browser. You can still create and print an invoice.';
+        return [];
+      }
+    }
+
+    function writeDrafts(drafts) {
+      try {
+        localStorage.setItem(DRAFTS_KEY, JSON.stringify(drafts));
+        renderDrafts(drafts);
+        return true;
+      } catch (error) {
+        console.error('Unable to save invoice drafts in this browser.', error);
+        status.textContent = 'Could not save the invoice in this browser. Check available storage and browser privacy settings.';
+        return false;
+      }
+    }
+
+    function captureDraft() {
+      const fields = {};
+      invoiceForm.querySelectorAll('input[id], select[id], textarea[id]').forEach(field => {
+        fields[field.id] = field.value;
+      });
+      const draftItems = [...items.querySelectorAll('tr')].map(row => ({
+        description: row.querySelector('.item-description').value,
+        quantity: row.querySelector('.qty input').value,
+        rate: row.querySelector('.rate input').value
+      }));
+      return {
+        id: fields.invoiceNo.trim() || createInvoiceNumber(),
+        invoiceNo: fields.invoiceNo.trim(),
+        customerName: fields.customerName.trim(),
+        invoiceDate: fields.invoiceDate,
+        updatedAt: new Date().toISOString(),
+        fields,
+        items: draftItems
+      };
+    }
+
+    function renderDrafts(drafts = getDrafts()) {
+      draftList.replaceChildren();
+      if (!drafts.length) {
+        const empty = document.createElement('p');
+        empty.className = 'draft-empty';
+        empty.textContent = 'No saved invoices yet.';
+        draftList.append(empty);
+        return;
+      }
+
+      drafts.slice().sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || ''))).forEach(draft => {
+        const entry = document.createElement('div');
+        entry.className = 'draft-entry';
+        const info = document.createElement('div');
+        info.className = 'draft-info';
+        const title = document.createElement('strong');
+        title.textContent = draft.invoiceNo || draft.id;
+        const detail = document.createElement('span');
+        detail.textContent = `${draft.customerName || 'Unnamed customer'} · ${draft.invoiceDate || 'No date'}`;
+        info.append(title, detail);
+
+        const actions = document.createElement('div');
+        actions.className = 'draft-actions';
+        const loadButton = document.createElement('button');
+        loadButton.type = 'button';
+        loadButton.textContent = 'Load';
+        loadButton.setAttribute('aria-label', `Load invoice ${draft.invoiceNo || draft.id}`);
+        loadButton.addEventListener('click', () => loadDraft(draft.id));
+        const deleteButton = document.createElement('button');
+        deleteButton.type = 'button';
+        deleteButton.className = 'delete-draft';
+        deleteButton.textContent = 'Delete';
+        deleteButton.setAttribute('aria-label', `Delete invoice ${draft.invoiceNo || draft.id}`);
+        deleteButton.addEventListener('click', () => deleteDraft(draft.id));
+        actions.append(loadButton, deleteButton);
+        entry.append(info, actions);
+        draftList.append(entry);
+      });
+    }
+
+    function saveDraft() {
+      const draft = captureDraft();
+      const drafts = getDrafts();
+      const index = drafts.findIndex(existing => existing.id === draft.id);
+      if (index >= 0) drafts[index] = draft;
+      else drafts.push(draft);
+      if (writeDrafts(drafts)) status.textContent = `Invoice ${draft.invoiceNo || draft.id} saved in this browser.`;
+    }
+
+    function loadDraft(id) {
+      const draft = getDrafts().find(existing => existing.id === id);
+      if (!draft) {
+        status.textContent = 'That saved invoice could not be found.';
+        renderDrafts();
+        return;
+      }
+      if (!window.confirm('Replace the current form with this saved invoice?')) return;
+      Object.entries(draft.fields).forEach(([fieldId, value]) => {
+        const field = document.getElementById(fieldId);
+        if (field) field.value = value;
+      });
+      items.replaceChildren();
+      draft.items.forEach(item => addRow(item.description, item.quantity, item.rate));
+      if (!draft.items.length) addRow();
+      status.textContent = `Invoice ${draft.invoiceNo || draft.id} loaded.`;
+      calculate();
+    }
+
+    function deleteDraft(id) {
+      const draft = getDrafts().find(existing => existing.id === id);
+      if (!draft || !window.confirm(`Delete saved invoice ${draft.invoiceNo || draft.id}?`)) return;
+      const drafts = getDrafts().filter(existing => existing.id !== id);
+      if (writeDrafts(drafts)) status.textContent = `Saved invoice ${draft.invoiceNo || draft.id} deleted.`;
+    }
+
+    function resetInvoice() {
+      invoiceForm.reset();
+      document.getElementById('invoiceNo').value = createInvoiceNumber();
+      document.getElementById('invoiceDate').value = localDateValue();
+      document.getElementById('dueDate').value = '';
+      document.getElementById('paymentStatus').value = 'Unpaid';
+      document.getElementById('paymentMethod').value = '';
+      document.getElementById('taxRate').value = '0';
+      document.getElementById('discount').value = '0';
+      items.replaceChildren();
+      status.textContent = '';
+      addRow();
+    }
+
+    document.getElementById('addItem').addEventListener('click', () => addRow());
+    document.getElementById('saveDraft').addEventListener('click', saveDraft);
+    document.getElementById('taxRate').addEventListener('input', calculate);
+    document.getElementById('discount').addEventListener('input', calculate);
+    document.getElementById('printBill').addEventListener('click', () => {
+      status.textContent = '';
+      if (!invoiceForm.reportValidity()) {
+        status.textContent = 'Please complete the seller, invoice number, date, and customer name before printing.';
+        return;
+      }
+      window.print();
+    });
+    document.getElementById('resetBill').addEventListener('click', () => {
+      if (window.confirm('Clear the invoice and start a new one?')) resetInvoice();
+    });
+
+    resetInvoice();
+    renderDrafts();
+    const params = new URLSearchParams(window.location.search);
+    const item = params.get('item');
+    const price = params.get('price');
+    if (item || price) {
+      const firstRow = items.querySelector('tr');
+      firstRow.querySelector('.item-description').value = (item || '').slice(0, 120);
+      const parsedPrice = Number(price);
+      if (Number.isFinite(parsedPrice) && parsedPrice >= 0) {
+        firstRow.querySelector('.rate input').value = parsedPrice.toFixed(2);
+      }
+      calculate();
+    }
+  </script>
+  <script src="site-chatbot.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    (function(){
+      var UPI_ID='9575957549@ybl';
+      var PAYEE='Sai Krapa Enterprise';
+      var box=document.getElementById('invoiceQrBox');
+      var amountEl=document.getElementById('invoiceQrAmount');
+      var totalEl=document.getElementById('printGrandTotal');
+      if(!box||!totalEl)return;
+      var last='';
+      function render(){
+        var amount=parseFloat((totalEl.textContent||'').replace(/[^0-9.]/g,'')||'0');
+        var key=amount.toFixed(2);
+        if(key===last)return;
+        last=key;
+        box.innerHTML='';
+        var inv=(document.getElementById('invoiceNo')||{}).value||'';
+        var upi='upi://pay?pa='+encodeURIComponent(UPI_ID)+'&pn='+encodeURIComponent(PAYEE)+'&am='+key+'&cu=INR&tn='+encodeURIComponent('Sai Krapa Invoice'+(inv?' '+inv:''));
+        new QRCode(box,{text:upi,width:150,height:150,correctLevel:QRCode.CorrectLevel.M});
+        amountEl.textContent=amount>0?('Pay ₹'+amount.toLocaleString('en-IN',{minimumFractionDigits:2})):'Amount daalte hi QR ban jayega';
+      }
+      new MutationObserver(render).observe(totalEl,{childList:true,characterData:true,subtree:true});
+      document.addEventListener('input',function(){setTimeout(render,50);});
+      window.addEventListener('beforeprint',render);
+      render();
+    })();
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script>
+    document.getElementById('downloadPdf').addEventListener('click',function(){
+      var form=document.getElementById('invoiceForm');
+      var status=document.getElementById('formStatus');
+      if(!form.reportValidity()){
+        if(status)status.textContent='PDF ke liye seller, invoice number, date aur customer naam bharo.';
+        alert('PDF ke liye seller, invoice number, date aur customer naam bharo.');
+        return;
+      }
+      var btn=this;
+      btn.disabled=true;btn.textContent='PDF ban raha hai...';
+      var clone=form.cloneNode(true);
+      clone.querySelectorAll('.screen-only,.remove-item,.items-actions,.no-print,.form-status').forEach(function(el){el.remove();});
+      var totals=clone.querySelector('.print-totals');
+      if(totals)totals.style.display='table';
+      clone.querySelectorAll('input,textarea').forEach(function(el){
+        var span=document.createElement('div');
+        span.textContent=el.value||'';
+        span.style.cssText='padding:6px 2px;font-size:14px;white-space:pre-wrap';
+        el.replaceWith(span);
+      });
+      var wrap=document.createElement('div');
+      wrap.style.cssText='position:fixed;inset:0;z-index:99999;overflow:auto;background:#ffffff;padding:16px';clone.style.cssText='width:760px;max-width:100%;margin:0 auto;background:#ffffff;color:#17211b;box-shadow:none';
+      wrap.appendChild(clone);
+      document.body.appendChild(wrap);
+      var inv=(document.getElementById('invoiceNo')||{}).value||'invoice';
+      html2pdf().set({
+        margin:10,
+        filename:'Sai-Krapa-Invoice-'+inv+'.pdf',
+        image:{type:'jpeg',quality:0.95},
+        html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff',logging:false},
+        jsPDF:{unit:'mm',format:'a4',orientation:'portrait'}
+      }).from(clone).save().then(function(){
+        wrap.remove();btn.disabled=false;btn.textContent='Download PDF';
+        if(status)status.textContent='PDF download ho gaya.';
+      }).catch(function(e){
+        wrap.remove();btn.disabled=false;btn.textContent='Download PDF';
+        alert('PDF nahi bana, Print button try karo.');
+      });
+    });
+  </script>
+</body>
+</html>
