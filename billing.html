@@ -225,11 +225,12 @@
       <div class="sum-row total"><span>Total due</span><span id="grandTotal">₹0.00</span></div>
       <p class="summary-note">Tax defaults to 0%. Confirm applicable tax and invoice requirements for your business before issuing a bill.</p>
       <div class="actions">
-        <button class="primary-button" id="printBill" type="button">Print / Save as PDF</button>
+        <button class="primary-button" id="downloadPdf" type="button">Download PDF</button>
+        <button class="plain-button" id="printBill" type="button">Print</button>
         <button class="plain-button" id="saveDraft" type="button">Save invoice draft</button>
         <button class="plain-button" id="resetBill" type="button">Clear invoice</button>
       </div>
-      <p class="summary-note">Printing opens your browser’s print dialog. Choose “Save as PDF” to save a copy.</p>
+      <p class="summary-note">Download PDF seedha PDF file banayega QR ke saath. Print browser dialog kholega.</p>
       <section class="saved-drafts" aria-labelledby="savedDraftsHeading">
         <h3 id="savedDraftsHeading">Saved invoices</h3>
         <p class="draft-note">Saved only in this browser on this device. Avoid saving customer details on shared devices.</p>
@@ -570,6 +571,48 @@
       window.addEventListener('beforeprint',render);
       render();
     })();
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script>
+    document.getElementById('downloadPdf').addEventListener('click',function(){
+      var form=document.getElementById('invoiceForm');
+      var status=document.getElementById('formStatus');
+      if(!form.reportValidity()){
+        if(status)status.textContent='PDF ke liye seller, invoice number, date aur customer naam bharo.';
+        alert('PDF ke liye seller, invoice number, date aur customer naam bharo.');
+        return;
+      }
+      var btn=this;
+      btn.disabled=true;btn.textContent='PDF ban raha hai...';
+      var clone=form.cloneNode(true);
+      clone.querySelectorAll('.screen-only,.remove-item,.items-actions,.no-print,.form-status').forEach(function(el){el.remove();});
+      var totals=clone.querySelector('.print-totals');
+      if(totals)totals.style.display='table';
+      clone.querySelectorAll('input,textarea').forEach(function(el){
+        var span=document.createElement('div');
+        span.textContent=el.value||'';
+        span.style.cssText='padding:6px 2px;font-size:14px;white-space:pre-wrap';
+        el.replaceWith(span);
+      });
+      var wrap=document.createElement('div');
+      wrap.style.cssText='position:fixed;left:-10000px;top:0;width:800px;background:#fff;padding:24px';
+      wrap.appendChild(clone);
+      document.body.appendChild(wrap);
+      var inv=(document.getElementById('invoiceNo')||{}).value||'invoice';
+      html2pdf().set({
+        margin:10,
+        filename:'Sai-Krapa-Invoice-'+inv+'.pdf',
+        image:{type:'jpeg',quality:0.95},
+        html2canvas:{scale:2,useCORS:true},
+        jsPDF:{unit:'mm',format:'a4',orientation:'portrait'}
+      }).from(clone).save().then(function(){
+        wrap.remove();btn.disabled=false;btn.textContent='Download PDF';
+        if(status)status.textContent='PDF download ho gaya.';
+      }).catch(function(e){
+        wrap.remove();btn.disabled=false;btn.textContent='Download PDF';
+        alert('PDF nahi bana, Print button try karo.');
+      });
+    });
   </script>
 </body>
 </html>
