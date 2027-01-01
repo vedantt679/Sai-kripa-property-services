@@ -34,7 +34,7 @@ header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--borde
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.1rem}
 .logo-badge{width:40px;height:40px;border-radius:10px;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:800;flex:none}
 .logo small{display:block;font-weight:500;color:var(--muted);font-size:.72rem}
-.nav-links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px 14px;font-weight:600;font-size:.9rem}
+.nav-links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px 10px;font-weight:600;font-size:.82rem}
 .nav-links a:hover{color:var(--green)}
 .btn{display:inline-block;background:var(--green);color:#fff;font-weight:700;padding:12px 22px;border-radius:999px;border:2px solid var(--green);transition:.2s;text-align:center}
 .btn:hover{background:var(--green-dark)}
@@ -104,7 +104,7 @@ footer{padding-bottom:36px}
 #skChatBtn{position:fixed;right:18px;bottom:18px;width:60px;height:60px;border-radius:50%;background:var(--green);color:#fff;border:none;font-size:1.7rem;cursor:pointer;box-shadow:0 10px 28px rgba(22,163,74,.4);z-index:100;display:flex;align-items:center;justify-content:center}
 #skChatBtn:hover{background:var(--green-dark)}
 #skWhatsApp{position:fixed;right:90px;bottom:26px;z-index:99;display:inline-flex;align-items:center;gap:8px;padding:12px 16px;border:2px solid #15803d;border-radius:999px;background:#fff;color:#14532d;font-weight:800;box-shadow:0 8px 24px rgba(20,83,45,.2)}
-#skWhatsApp:hover{background:var(--green-light)}
+#skhover{background:var(--green-light)}
 #skChat{position:fixed;right:18px;bottom:90px;width:370px;max-width:calc(100vw - 24px);height:560px;max-height:calc(100dvh - 110px);background:#fff;border:1px solid var(--border);border-radius:20px;box-shadow:0 20px 50px rgba(0,0,0,.18);z-index:101;display:none;flex-direction:column;overflow:hidden}
 #skChat.open{display:flex}
 .sk-head{background:var(--green-deep);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px}
@@ -139,7 +139,7 @@ footer{padding-bottom:36px}
 <div class="wrap nav">
 <a class="logo" href="#top"><img src="logo.jpg" alt="Sai Krapa Enterprise logo" width="40" height="40" style="border-radius:50%;object-fit:cover;flex:none"><span>Sai Krapa Enterprise<small>Digital Marketing Agency · Bhopal</small></span></a>
 <nav class="nav-links">
-<a href="index.html">Home</a><a href="#services">Services</a><a href="#packages">Packages</a><a href="careers.html">Careers</a><a href="#contact">Contact</a><a href="#contact">Contact</a>
+<a href="index.html">Home</a><a href="#services">Services</a><a href="#packages">Packages</a><a href="careers.html">Careers</a><a href="#contact">Contact</a>
 </nav>
 
 </div>
@@ -165,7 +165,7 @@ footer{padding-bottom:36px}
 <p class="sub">Manual tasks nahi, customer discovery aur fast follow-up jaise business outcomes par focus.</p>
 <div class="grid">
 <div class="card"><div class="icon">📍</div><h3>Local SEO + AI Search Visibility</h3><p>Google Maps, Google Business Profile aur local pages ko optimize karein. Business information ko ChatGPT/Gemini jaise AI search experiences ke liye clear aur consistent rakhein — placement guarantee nahi.</p></div>
-<div class="card"><div class="icon">🎯</div><h3>Google Ads</h3><p>Search ads jo ready-to-buy customers ko seedha aapke WhatsApp ya call par laayein. Budget ke hisaab se controlled campaigns.</p></div>
+<div class="card"><div class="icon">🎯</div><h3>Google Ads</h3><p>Search ads jo ready-to-buy customers ko seedha aapke call par laayein. Budget ke hisaab se controlled campaigns.</p></div>
 <div class="card"><div class="icon">📱</div><h3>Meta Ads</h3><p>Facebook aur Instagram ads local audience ke liye — enquiries, bookings aur walk-ins ke liye targeted campaigns.</p></div>
 <div class="card"><div class="icon">🎬</div><h3>Reels &amp; Short-Form Video</h3><p>Scroll-stopping hooks, short video concepts, and Reels edits that show your offer quickly and give local customers a clear next step.</p></div>
 <div class="card"><div class="icon">🤖</div><h3>24/7 AI WhatsApp Lead &amp; Booking Automation</h3><p>Automate common questions, capture enquiries and route booking requests after hours. WhatsApp Business/API access, approved integrations, and platform fees may be required separately.</p></div>
@@ -280,7 +280,7 @@ footer{padding-bottom:36px}
 <h2>Contact</h2>
 <p class="sub">Chat bot, WhatsApp, ya email — jis tareeke se aap comfortable hon.</p>
 <div class="contact-grid">
-<div class="card"><div class="icon">💬</div><h3>Chat Bot</h3><p><a href="#" onclick="return openChat()"><strong>Abhi chat shuru karo</strong></a></p><p style="margin-top:8px">WhatsApp: </p><p style="margin-top:8px">Email: <a href="mailto:saikrapaenterprise@gmail.com"><strong>saikrapaenterprise@gmail.com</strong></a></p></div>
+<div class="card"><div class="icon">💬</div><h3>Chat Bot</h3><p><a href="#" onclick="return openChat()"><strong>Abhi chat shuru karo</strong></a></p><p style="margin-top:8px"></p><p style="margin-top:8px">Email: <a href="mailto:saikrapaenterprise@gmail.com"><strong>saikrapaenterprise@gmail.com</strong></a></p></div>
 <div class="card"><div class="icon">📍</div><h3>Location</h3><p>Bhopal, Madhya Pradesh</p></div>
 <div class="card"><div class="icon">🕙</div><h3>Timing</h3><p>Roz subah 10 baje – shaam 7 baje</p></div>
 </div>
@@ -292,7 +292,7 @@ footer{padding-bottom:36px}
 <a class="logo" href="#top"><img src="logo.jpg" alt="Sai Krapa Enterprise logo" width="40" height="40" style="border-radius:50%;object-fit:cover;flex:none"><span>Sai Krapa Enterprise</span></a>
 <p>Bhopal, Madhya Pradesh · <a href="mailto:saikrapaenterprise@gmail.com">saikrapaenterprise@gmail.com</a></p>
 <p><a href="careers.html" style="display:inline-block;color:#000;font-weight:700;border:1px solid #000;border-radius:999px;padding:8px 18px;text-decoration:none">Careers</a></p><p style="font-size:.85rem"><a href="admin.html">Admin</a> · <a href="billing.html">Billing</a> · <a href="careers.html">Careers</a></p>
-<p>Sai Krapa Enterprise, Bhopal, Madhya Pradesh· Open 10 AM-7 PM daily</p><p>© 2026 Sai Krapa Enterprise. All rights reserved.</p>
+<p>Sai Krapa Enterprise, Bhopal, Madhya Pradesh · Open 10 AM-7 PM daily</p><p>© 2026 Sai Krapa Enterprise. All rights reserved.</p>
 </div>
 </footer>
 
