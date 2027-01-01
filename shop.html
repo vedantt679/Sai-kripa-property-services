@@ -90,7 +90,7 @@ document.getElementById('search').addEventListener('input',render);
 document.getElementById('orderForm').addEventListener('submit',async function(e){e.preventDefault();var status=document.getElementById('status'),btn=document.getElementById('submitBtn');var names=Object.keys(cart);
 if(!names.length){status.textContent='Pehle cart me kam se kam ek product add karen.';return;}
 var f=new FormData(this);var items=names.map(function(n){return {name:n,qty:cart[n],quantity:cart[n]};});
-var payload={type:'order',orderType:'B2B Shop Order',source:'B2B Shop',name:f.get('name'),phone:f.get('phone'),business:f.get('business'),businessName:f.get('business'),email:f.get('email'),city:f.get('city'),message:f.get('message'),items:items,itemsList:items.map(function(it){return it.name+' x '+it.qty;}).join(', '),totalItems:cartTotal(),page:location.href};
+var payload={type:'order',orderType:'B2B Shop Order',source:'B2B Shop',name:f.get('name'),phone:f.get('phone'),business:f.get('business'),businessName:f.get('business'),email:f.get('email'),city:f.get('city'),message:f.get('message'),items:items,itemsList:items.map(function(it){return it.name+' x '+it.qty;}).join(', '),totalItems:cartTotal(),product:items.map(function(it){return it.name+' x '+it.qty;}).join(', '),amount:'',page:location.href};
 btn.disabled=true;status.textContent='Order enquiry bheji ja rahi hai...';
 try{await fetch(SHEET_ENDPOINT,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify(payload)});
 status.textContent='✅ Order enquiry mil gayi, hum jald sampark karenge';cart={};render();renderCart();this.reset();
