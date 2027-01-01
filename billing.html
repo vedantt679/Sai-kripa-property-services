@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">  <meta name="robots" content="noindex,nofollow">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Create, calculate, and print a customer invoice for Sai Krapa Enterprise Foods.">
-  <title>Invoice | Sai Krapa Enterprise Foods</title>
+  <meta name="description" content="Create, calculate, and print a customer invoice for Sai Krapa Enterprise.">
+  <title>Invoice | Sai Krapa Enterprise</title>
   <link rel="icon" href="logo.jpg" type="image/jpeg">
   <link rel="stylesheet" href="site-chatbot.css">
   <style>
@@ -129,7 +129,7 @@
 <body data-sk-chat="billing">
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="cloud-kitchen.html"><img src="logo.jpg" alt=""><span>Sai Krapa Enterprise Foods</span></a>
+      <a class="brand" href="cloud-kitchen.html"><img src="logo.jpg" alt=""><span>Sai Krapa Enterprise</span></a>
       <a class="back-link" href="cloud-kitchen.html">← Back to menu</a>
     </div>
   </header>
@@ -143,12 +143,10 @@
         </div>
         <div class="seller">
           <label class="eyebrow" for="sellerName">FROM</label>
-          <input class="seller-name" id="sellerName" name="sellerName" value="Sai Krapa Enterprise Foods" required>
+          <input class="seller-name" id="sellerName" name="sellerName" value="Sai Krapa Enterprise" required>
           <div class="seller-meta">
-            <input id="sellerAddress" name="sellerAddress" aria-label="Seller address" placeholder="Business address (optional)">
-            <input id="sellerPhone" name="sellerPhone" type="tel" aria-label="Seller phone" placeholder="Business phone (optional)">
-            <input id="sellerEmail" name="sellerEmail" type="email" aria-label="Seller email" value="contact@saikrapa.in">
-            <input id="sellerGstin" name="sellerGstin" aria-label="Seller GSTIN" placeholder="GSTIN (if applicable)">
+            <input id="sellerAddress" name="sellerAddress" aria-label="Seller address" value="B135, JK Town, Front of JK Hospital & LNCT College, Kolar Road, Bhopal, 462042" placeholder="Business address (optional)">
+            <input id="sellerPhone" name="sellerPhone" type="tel" aria-label="Seller phone" value="9575957549" placeholder="Business phone (optional)">
           </div>
         </div>
       </div>
@@ -370,7 +368,7 @@
     function createInvoiceNumber() {
       const date = localDateValue().replaceAll('-', '');
       const suffix = Math.random().toString(36).slice(2, 6).toUpperCase().padEnd(4, '0');
-      return `SKF-${date}-${suffix}`;
+      return `SKE-${date}-${suffix}`;
     }
 
     function getDrafts() {
